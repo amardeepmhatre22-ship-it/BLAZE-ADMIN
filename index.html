@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>BLAZE ADMIN v2.0 // HACKER EDITION</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Source+Code+Pro:wght@300;400;600;700&family=Chakra+Petch:wght@300;400;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --hacker-green: #00ff41;
+      --hacker-green-dim: #00cc33;
+      --hacker-green-dark: #003b00;
+      --neon-cyan: #0ff;
+      --neon-red: #ff0040;
+      --matrix-dark: #0a0f0a;
+      --matrix-darker: #050805;
+      --terminal-bg: #0c100c;
+      --border-color: rgba(0,255,65,0.08);
+      --text-dim: #3a5a3a;
+    }
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      background: var(--matrix-dark);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(0,255,65,0.03) 0%, transparent 60%);
+      color: var(--hacker-green);
+      font-family: 'Source Code Pro', 'Chakra Petch', monospace;
+      min-height: 100vh;
+      position: relative;
+    }
+    /* MATRIX RAIN */
+    #matrixCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.08; }
+    body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,0.015) 2px,rgba(0,255,65,0.015) 4px); pointer-events: none; z-index: 999; }
+    body::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 150px rgba(0,0,0,0.6); pointer-events: none; z-index: 999; }
+    .container { position: relative; z-index: 1; }
+    .admin-header { background: var(--terminal-bg); border-bottom: 1px solid var(--border-color); padding: 6px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 0.6rem; position: relative; z-index: 10; }
+    .admin-header .brand { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 0.8rem; letter-spacing: 3px; color: var(--hacker-green); text-shadow: 0 0 20px rgba(0,255,65,0.15); }
+    .admin-header .brand .blink-dot { display: inline-block; width: 8px; height: 8px; background: var(--hacker-green); border-radius: 50%; margin-right: 6px; box-shadow: 0 0 10px var(--hacker-green); animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100%{opacity:1;box-shadow:0 0 10px var(--hacker-green)} 50%{opacity:0.3;box-shadow:0 0 2px var(--hacker-green)} }
+    .admin-header .status { color: var(--text-dim); font-size: 0.5rem; letter-spacing: 2px; }
+    .admin-header .status .online { color: var(--hacker-green); animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; position: relative; z-index: 10; }
+    .login-box { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 4px; padding: 40px 30px; max-width: 420px; width: 100%; text-align: center; position: relative; }
+    .login-box::before { content: ''; position: absolute; top: -1px; left: 30%; right: 30%; height: 1px; background: linear-gradient(90deg,transparent,var(--hacker-green),transparent); opacity: 0.3; }
+    .login-box .lock-icon { font-size: 2.5rem; margin-bottom: 8px; display: block; }
+    .login-box h1 { font-family: 'Orbitron', monospace; color: var(--hacker-green); font-size: 1.3rem; letter-spacing: 4px; text-shadow: 0 0 30px rgba(0,255,65,0.2); }
+    .login-box .sub { color: var(--text-dim); font-size: 0.55rem; margin-bottom: 24px; letter-spacing: 3px; }
+    .login-box input { width: 100%; padding: 14px 18px; background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,65,0.12); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 1rem; text-align: center; outline: none; letter-spacing: 6px; margin-bottom: 16px; }
+    .login-box input:focus { border-color: var(--hacker-green); box-shadow: 0 0 20px rgba(0,255,65,0.05); }
+    .login-box input::placeholder { color: #1a3a1a; letter-spacing: 2px; font-size: 0.7rem; }
+    .login-box .login-btn { width: 100%; padding: 14px; border: 1px solid var(--hacker-green); border-radius: 2px; background: transparent; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.75rem; cursor: pointer; transition: all 0.3s; letter-spacing: 3px; }
+    .login-box .login-btn:hover { background: rgba(0,255,65,0.03); box-shadow: 0 0 30px rgba(0,255,65,0.05); }
+    .login-box .error { color: var(--neon-red); font-size: 0.6rem; margin-top: 8px; min-height: 20px; font-weight: bold; }
+    .dashboard { display: none; padding: 16px; max-width: 1300px; margin: 0 auto; position: relative; z-index: 10; }
+    .dashboard.active { display: block; }
+    .dash-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding: 12px 16px; background: rgba(12,16,12,0.9); border: 1px solid var(--border-color); border-radius: 2px; }
+    .dash-header h2 { font-family: 'Orbitron', monospace; color: var(--hacker-green); font-size: 0.85rem; letter-spacing: 3px; }
+    .dash-header .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .dash-header .nav-links button { padding: 6px 12px; border: 1px solid rgba(0,255,65,0.06); border-radius: 2px; background: transparent; color: var(--text-dim); font-family: 'Source Code Pro', monospace; font-size: 0.5rem; cursor: pointer; transition: all 0.3s; }
+    .dash-header .nav-links button:hover { border-color: rgba(0,255,65,0.2); color: var(--hacker-green); }
+    .dash-header .nav-links button.active { border-color: var(--hacker-green); color: var(--hacker-green); background: rgba(0,255,65,0.02); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { 0%{opacity:0;transform:translateY(8px)} 100%{opacity:1;transform:translateY(0)} }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px; margin-bottom: 20px; }
+    .stat-card { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 2px; padding: 18px 14px; text-align: center; }
+    .stat-card .num { font-family: 'Orbitron', monospace; font-size: 1.8rem; color: var(--hacker-green); text-shadow: 0 0 20px rgba(0,255,65,0.2); }
+    .stat-card .label { font-size: 0.5rem; color: var(--text-dim); margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
+    .panel-box { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 2px; padding: 20px; margin-bottom: 16px; }
+    .panel-box h3 { color: var(--hacker-green); font-size: 0.65rem; margin-bottom: 14px; letter-spacing: 2px; font-weight: 400; opacity: 0.8; }
+    .data-table { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+    .data-table table { width: 100%; border-collapse: collapse; }
+    .data-table th, .data-table td { padding: 8px 12px; text-align: left; font-size: 0.55rem; border-bottom: 1px solid rgba(0,255,65,0.02); }
+    .data-table th { color: var(--hacker-green); font-weight: 400; background: rgba(0,255,65,0.02); opacity: 0.6; }
+    .data-table td { color: var(--text-dim); }
+    .data-table tr:hover td { color: var(--hacker-green); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.55rem; color: var(--text-dim); margin-bottom: 4px; letter-spacing: 1px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.65rem; outline: none; }
+    .form-group input:focus { border-color: var(--hacker-green); }
+    .form-group textarea { resize: vertical; min-height: 60px; }
+    .action-btn { padding: 8px 16px; border: 1px solid rgba(0,255,65,0.1); border-radius: 2px; background: transparent; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.55rem; cursor: pointer; transition: all 0.3s; margin: 2px; }
+    .action-btn:hover { border-color: var(--hacker-green); background: rgba(0,255,65,0.02); }
+    .action-btn.cyan { border-color: rgba(0,255,255,0.1); color: var(--neon-cyan); }
+    .action-btn.cyan:hover { border-color: var(--neon-cyan); }
+    .action-btn.danger { border-color: rgba(255,0,64,0.1); color: var(--neon-red); }
+    .action-btn.danger:hover { border-color: var(--neon-red); }
+    .slot-item, .channel-item { background: rgba(0,255,65,0.01); border: 1px solid rgba(0,255,65,0.03); border-radius: 2px; padding: 12px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .slot-item .info, .channel-item .info { flex: 1; min-width: 150px; }
+    .slot-item .info h4, .channel-item .info h4 { font-size: 0.6rem; color: var(--hacker-green); font-weight: 400; }
+    .slot-item .info p, .channel-item .info p { font-size: 0.5rem; color: var(--text-dim); }
+    .slot-item .actions, .channel-item .actions { display: flex; gap: 4px; }
+    .toggle-switch { position: relative; display: inline-block; width: 34px; height: 18px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #0a1a0a; border-radius: 18px; border: 1px solid rgba(0,255,65,0.05); transition: 0.3s; }
+    .toggle-switch .slider::before { content: ''; position: absolute; height: 12px; width: 12px; left: 2px; bottom: 2px; background: var(--text-dim); border-radius: 50%; transition: 0.3s; }
+    .toggle-switch input:checked + .slider { background: rgba(0,255,65,0.05); border-color: rgba(0,255,65,0.15); }
+    .toggle-switch input:checked + .slider::before { background: var(--hacker-green); transform: translateX(16px); box-shadow: 0 0 8px rgba(0,255,65,0.2); }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .search-bar input { flex: 1; padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.6rem; outline: none; min-width: 120px; }
+    .search-bar input:focus { border-color: var(--hacker-green); }
+    .search-bar select { padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.55rem; outline: none; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: rgba(12,16,12,0.98); border: 1px solid var(--hacker-green); border-radius: 2px; padding: 12px 20px; font-size: 0.6rem; color: var(--hacker-green); z-index: 10000; display: none; animation: slideUp 0.3s ease; max-width: 320px; }
+    .toast.show { display: block; }
+    @keyframes slideUp { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--matrix-darker); }
+    ::-webkit-scrollbar-thumb { background: var(--hacker-green-dark); border-radius: 2px; }
+    @media (max-width:600px) { .stats-grid { grid-template-columns: 1fr 1fr; } .dash-header { flex-direction: column; align-items: stretch; } .dash-header .nav-links { justify-content: center; } .login-box { padding: 30px 20px; } }
+  </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="container">
+  <div class="admin-header">
+    <div class="brand"><span class="blink-dot"></span> BLAZE::ADMIN</div>
+    <div class="status">// <span class="online">● ONLINE</span> //</div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div class="login-page" id="loginPage">
+    <div class="login-box">
+      <span class="lock-icon">🔐</span>
+      <h1>BLAZE ADMIN</h1>
+      <div class="sub">// CONTROL PANEL v2.0 // HACKER EDITION //</div>
+      <input type="password" id="adminKey" placeholder="ENTER ROOT KEY" maxlength="50" autocomplete="off" />
+      <button class="login-btn" id="loginBtn">[ → ] AUTHENTICATE</button>
+      <div class="error" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard">
+    <div class="dash-header">
+      <h2># BLAZE::ADMIN v2.0</h2>
+      <div class="nav-links">
+        <button class="active" onclick="switchTab('dash',this)">📊 DASH</button>
+        <button onclick="switchTab('files',this)">📦 FILES</button>
+        <button onclick="switchTab('channels',this)">📺 CHANNELS</button>
+        <button onclick="switchTab('ads',this)">📢 ADS</button>
+        <button onclick="switchTab('timers',this)">⏱ TIMERS</button>
+        <button onclick="switchTab('pages',this)">📄 PAGES</button>
+        <button onclick="switchTab('visitors',this)">👥 VISITORS</button>
+        <button onclick="switchTab('settings',this)">⚙️ SETTINGS</button>
+        <button onclick="handleLogout()" style="border-color:rgba(255,0,64,0.15);color:var(--neon-red);">LOGOUT</button>
+      </div>
+    </div>
+
+    <!-- TAB: DASH -->
+    <div class="tab-content active" id="tabDash">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="num" id="statTotalVisitors">0</div><div class="label">// TOTAL VISITORS</div></div>
+        <div class="stat-card"><div class="num" id="statLiveNow">0</div><div class="label">// LIVE NOW</div></div>
+        <div class="stat-card"><div class="num" id="statDownloads">0</div><div class="label">// DOWNLOADS</div></div>
+        <div class="stat-card"><div class="num" id="statAdsCompleted">0</div><div class="label">// ADS COMPLETED</div></div>
+        <div class="stat-card"><div class="num" id="statTodayVisitors">0</div><div class="label">// TODAY</div></div>
+        <div class="stat-card"><div class="num" id="statKeysVerified">0</div><div class="label">// KEYS VERIFIED</div></div>
+      </div>
+      <div class="panel-box"><h3>SLOT-WISE DOWNLOADS</h3><div id="slotDownloadStats"></div></div>
+      <div class="panel-box"><h3>RECENT VISITORS (LAST 20)</h3><div class="data-table"><table><thead><tr><th>#</th><th>VISITOR ID</th><th>TIME</th><th>REFERRER</th></tr></thead><tbody id="recentVisitorsTable"></tbody></table></div></div>
+    </div>
+
+    <!-- TAB: FILES -->
+    <div class="tab-content" id="tabFiles">
+      <div class="panel-box">
+        <h3>ADD NEW SLOT</h3>
+        <div class="form-group"><label>slot_name</label><input type="text" id="newSlotName" placeholder="e.g. Free Fire Hack v6.0" /></div>
+        <div class="form-group"><label>secret_key</label><input type="text" id="newSlotKey" placeholder="e.g. BZ-AXPV6" /></div>
+        <div class="form-group"><label>download_link</label><input type="text" id="newSlotLink" placeholder="https://..." /></div>
+        <button class="action-btn cyan" onclick="addSlot()">[ + ] ADD SLOT</button>
+      </div>
+      <div class="panel-box"><h3>ALL FILE SLOTS</h3><div id="slotList"></div></div>
+    </div>
+
+    <!-- TAB: CHANNELS -->
+    <div class="tab-content" id="tabChannels"><div class="panel-box"><h3>CHANNEL CONFIG</h3><div id="channelList"></div></div></div>
+
+    <!-- TAB: ADS -->
+    <div class="tab-content" id="tabAds">
+      <div class="panel-box">
+        <h3>AD CONTROL</h3>
+        <div class="form-group" style="display:flex;align-items:center;gap:12px;"><label style="margin:0;">master_toggle:</label><label class="toggle-switch"><input type="checkbox" id="adMasterToggle" onchange="saveAdSettings()" /><span class="slider"></span></label></div>
+        <div id="adStepToggles"></div>
+        <div class="form-group"><label>ad_timer_duration</label><input type="number" id="adTimerDuration" value="5" min="3" max="30" onchange="saveAdSettings()" /></div>
+        <div class="form-group"><label>ad_box_text</label><input type="text" id="adBoxText" value="Verifying your request..." onchange="saveAdSettings()" /></div>
+      </div>
+    </div>
+
+    <!-- TAB: TIMERS -->
+    <div class="tab-content" id="tabTimers">
+      <div class="panel-box">
+        <h3>TIMER CONFIG</h3>
+        <div class="form-group"><label>loading_timer_duration (sec)</label><input type="number" id="loadingTimerDuration" value="5" min="1" max="30" onchange="saveTimerSettings()" /></div>
+        <div class="form-group" style="display:flex;align-items:center;gap:12px;"><label style="margin:0;">skip_button:</label><label class="toggle-switch"><input type="checkbox" id="skipBtnToggle" onchange="saveTimerSettings()" /><span class="slider"></span></label></div>
+        <div class="form-group"><label>ad_timer_duration (sec)</label><input type="number" id="adTimerDuration2" value="5" min="3" max="30" onchange="saveTimerSettings()" /></div>
+      </div>
+    </div>
+
+    <!-- TAB: PAGES -->
+    <div class="tab-content" id="tabPages"><div class="panel-box"><h3>PAGE TEXT EDITOR</h3><div id="pageEditor"></div></div></div>
+
+    <!-- TAB: VISITORS -->
+    <div class="tab-content" id="tabVisitors">
+      <div class="panel-box">
+        <h3>VISITOR LOG</h3>
+        <div class="search-bar">
+          <input type="text" id="visitorSearch" placeholder="search by id..." oninput="renderVisitorLog()" />
+          <select id="visitorFilter" onchange="renderVisitorLog()">
+            <option value="all">ALL</option>
+            <option value="today">TODAY</option>
+            <option value="hour">LAST HOUR</option>
+            <option value="live">LIVE (5 min)</option>
+          </select>
+          <button class="action-btn cyan" onclick="exportVisitorCSV()">EXPORT CSV</button>
+          <button class="action-btn danger" onclick="if(confirm('Clear visitor data?')){localStorage.removeItem('blaze_visitor_log');localStorage.removeItem('blaze_total_visitors');renderDashboard();renderVisitorLog();showToast('[!] visitor data cleared')}">CLEAR</button>
+        </div>
+        <div class="data-table"><table><thead><tr><th>#</th><th>VISITOR ID</th><th>TIME</th><th>REFERRER</th></tr></thead><tbody id="visitorLogTable"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- TAB: SETTINGS -->
+    <div class="tab-content" id="tabSettings">
+      <div class="panel-box">
+        <h3>ADMIN KEY</h3>
+        <div class="form-group"><label>current_key</label><input type="text" id="currentAdminKeyDisplay" readonly style="color:var(--text-dim);" /></div>
+        <div class="form-group"><label>new_key</label><input type="text" id="newAdminKey" placeholder="enter new root key" /></div>
+        <button class="action-btn warning" onclick="changeAdminKey()">[ ~ ] CHANGE KEY</button>
+      </div>
+      <div class="panel-box">
+        <h3>BACKUP / RESTORE</h3>
+        <button class="action-btn cyan" onclick="backupData()">BACKUP (COPY JSON)</button>
+        <button class="action-btn warning" onclick="restoreData()">RESTORE</button>
+        <div style="margin-top:8px;"><textarea id="restoreTextarea" style="width:100%;min-height:80px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,65,0.08);border-radius:2px;color:var(--hacker-green);font-family:'Source Code Pro',monospace;font-size:0.55rem;padding:8px;outline:none;" placeholder="paste backup json here..."></textarea></div>
+      </div>
+      <div class="panel-box">
+        <h3>⚠ DANGER ZONE</h3>
+        <button class="action-btn danger" onclick="if(confirm('FACTORY RESET will delete ALL data. Continue?')){if(confirm('Final confirmation - this cannot be undone!')){factoryReset()}}">[ ! ] FACTORY RESET</button>
+        <button class="action-btn danger" onclick="if(confirm('Clear ALL localStorage data?')){localStorage.clear();location.reload()}">[ ! ] CLEAR ALL DATA</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ================================================================
+  // MATRIX RAIN
+  // ================================================================
+  (function() {
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]|&^%$#@!';
+    const cols = Math.floor(canvas.width / 12);
+    const drops = Array(cols).fill(1);
+    function draw() {
+      ctx.fillStyle = 'rgba(10,15,10,0.05)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = '12px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillStyle = Math.random() > 0.95 ? '#0ff' : '#00ff41';
+        ctx.globalAlpha = 0.3 + Math.random() * 0.3;
+        ctx.fillText(char, i * 12, drops[i] * 12);
+        ctx.globalAlpha = 1;
+        if (drops[i] * 12 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 50);
+  })();
+
+  // ================================================================
+  // 🔐 SIMPLE SECURITY — GUARANTEED WORKING
+  // ================================================================
+  
+  const ADMIN_KEY = 'Amar';  // ← YE HAI KEY
+
+  // Login function
+  function handleLogin() {
+    const keyInput = document.getElementById('adminKey');
+    const key = keyInput.value.trim();
+    const error = document.getElementById('loginError');
+    
+    console.log('Login attempt - entered:', key, '| expected:', ADMIN_KEY);
+    
+    if (key === ADMIN_KEY) {
+      // Set session flag
+      localStorage.setItem('blaze_admin_session', 'active_' + Date.now());
+      localStorage.setItem('blaze_admin_logged_in', 'true');
+      
+      // Hide login, show dashboard
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashboard').classList.add('active');
+      
+      // Render data
+      renderDashboard();
+      renderAll();
+      
+      showToast('[✓] ACCESS GRANTED');
+      keyInput.value = '';
+    } else {
+      error.innerText = '[!] INVALID KEY // ACCESS DENIED';
+      keyInput.value = '';
+      setTimeout(() => { error.innerText = ''; }, 3000);
+    }
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('blaze_admin_session');
+    localStorage.removeItem('blaze_admin_logged_in');
+    document.getElementById('dashboard').classList.remove('active');
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('adminKey').value = '';
+    showToast('[!] session terminated');
+  }
+
+  function isLoggedIn() {
+    return localStorage.getItem('blaze_admin_logged_in') === 'true' && localStorage.getItem('blaze_admin_session');
+  }
+
+  // ================================================================
+  // EVENT LISTENERS — SETUP
+  // ================================================================
+  document.addEventListener('DOMContentLoaded', function() {
+    // Login button click
+    document.getElementById('loginBtn').addEventListener('click', handleLogin);
+    
+    // Enter key on input field
+    document.getElementById('adminKey').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleLogin();
+    });
+    
+    // Auto login check
+    if (isLoggedIn()) {
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashboard').classList.add('active');
+      renderDashboard();
+      renderAll();
+    }
+  });
+
+  // ================================================================
+  // 📦 STORAGE HELPERS
+  // ================================================================
+  function getData(key, def) {
+    try { const d = localStorage.getItem('blaze_admin_' + key); return d ? JSON.parse(d) : def; }
+    catch(e) { return def; }
+  }
+  function setData(key, val) { localStorage.setItem('blaze_admin_' + key, JSON.stringify(val)); }
+
+  // ================================================================
+  // 📊 RENDER FUNCTIONS
+  // ================================================================
+  function renderDashboard() {
+    if (!isLoggedIn()) return;
+    const visitLog = JSON.parse(localStorage.getItem('blaze_visitor_log') || '[]');
+    document.getElementById('statTotalVisitors').innerText = visitLog.length;
+    const now = Date.now();
+    document.getElementById('statLiveNow').innerText = visitLog.filter(v => (now - v.time) < 300000).length;
+    document.getElementById('statDownloads').innerText = parseInt(localStorage.getItem('blaze_total_downloads') || '0');
+    document.getElementById('statAdsCompleted').innerText = parseInt(localStorage.getItem('blaze_ad_completed_count') || '0');
+    const todayVisitors = visitLog.filter(v => { const d = new Date(v.time); const td = new Date(); return d.getDate()===td.getDate() && d.getMonth()===td.getMonth() && d.getFullYear()===td.getFullYear(); }).length;
+    document.getElementById('statTodayVisitors').innerText = todayVisitors;
+    document.getElementById('statKeysVerified').innerText = localStorage.getItem('blaze_key_verified') === 'true' ? 1 : 0;
+    
+    const slotDl = JSON.parse(localStorage.getItem('blaze_slot_downloads') || '{}');
+    const slots = getSlots();
+    let html = '';
+    slots.forEach(s => { const c = slotDl[s.name]||0; html += `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:0.55rem;border-bottom:1px solid rgba(0,255,65,0.02);"><span style="color:var(--text-dim);">${s.name}</span><span style="color:var(--hacker-green);">${c}</span></div>`; });
+    document.getElementById('slotDownloadStats').innerHTML = html || '<div style="color:var(--text-dim);font-size:0.55rem;">no data</div>';
+    
+    const recent = visitLog.slice(-20).reverse();
+    let rh = '';
+    recent.forEach((v,i) => { const d = new Date(v.time); rh += `<tr><td>${i+1}</td><td style="color:var(--hacker-green);">${v.ip}</td><td>${d.toLocaleString()}</td><td>${v.referrer}</td></tr>`; });
+    document.getElementById('recentVisitorsTable').innerHTML = rh || '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">no visitors</td></tr>';
+  }
+
+  function renderAll() { renderSlotsUI(); renderChannelsUI(); renderAdsUI(); renderTimersUI(); renderPagesUI(); renderVisitorLog(); renderSettingsUI(); }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+    if (tab === 'dash') renderDashboard();
+    if (tab === 'files') renderSlotsUI();
+    if (tab === 'channels') renderChannelsUI();
+    if (tab === 'ads') renderAdsUI();
+    if (tab === 'timers') renderTimersUI();
+    if (tab === 'pages') renderPagesUI();
+    if (tab === 'visitors') renderVisitorLog();
+    if (tab === 'settings') renderSettingsUI();
+  }
+
+  // ================================================================
+  // FILES
+  // ================================================================
+  function getSlots() {
+    let s = getData('slots', null);
+    if (!s || !Array.isArray(s) || s.length === 0) {
+      s = [
+        { name: "Free Fire Hack v6.0", key: "BZ-AXPV6", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.9", key: "BZ-AXPV59", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v59.zip/file" },
+        { name: "Free Fire Hack v5.8", key: "BZ-AXPV58", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v58.zip/file" },
+        { name: "Free Fire Hack v5.7", key: "BZ-AXPV57", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v57.zip/file" },
+        { name: "Free Fire Hack v5.6", key: "BZ-AXPV56", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v56.zip/file" },
+        { name: "Free Fire Hack v5.5", key: "BZ-AXPV55", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v55.zip/file" },
+        { name: "Free Fire Hack v5.4", key: "BZ-AXPV54", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v54.zip/file" },
+        { name: "Free Fire Hack v5.3", key: "BZ-AXPV53", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v53.zip/file" },
+        { name: "Free Fire Hack v5.2", key: "BZ-AXPV52", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v52.zip/file" },
+        { name: "Free Fire Hack v5.1", key: "BZ-AXPV51", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v51.zip/file" }
+      ];
+      setData('slots', s);
+    }
+    return s;
+  }
+
+  function renderSlotsUI() {
+    const slots = getSlots();
+    let h = '';
+    slots.forEach((s,i) => { h += `<div class="slot-item"><div class="info"><h4>${s.name}</h4><p>key: ${s.key} | link: ${s.link.substring(0,30)}...</p></div><div class="actions"><button class="action-btn" onclick="editSlot(${i})">EDIT</button><button class="action-btn danger" onclick="deleteSlot(${i})">DEL</button></div></div>`; });
+    document.getElementById('slotList').innerHTML = h || '<div style="color:var(--text-dim);font-size:0.55rem;">no slots</div>';
+  }
+
+  function addSlot() {
+    const n = document.getElementById('newSlotName').value.trim();
+    const k = document.getElementById('newSlotKey').value.trim();
+    const l = document.getElementById('newSlotLink').value.trim();
+    if (!n||!k||!l) { showToast('[!] fill all fields'); return; }
+    const s = getSlots(); s.push({name:n,key:k,link:l});
+    setData('slots',s); renderSlotsUI();
+    document.getElementById('newSlotName').value=''; document.getElementById('newSlotKey').value=''; document.getElementById('newSlotLink').value='';
+    showToast('[+] slot added');
+  }
+
+  function editSlot(i) {
+    const s = getSlots();
+    const n = prompt('name:', s[i].name); if(!n) return;
+    const k = prompt('key:', s[i].key); if(!k) return;
+    const l = prompt('link:', s[i].link); if(!l) return;
+    s[i] = {name:n,key:k,link:l}; setData('slots',s); renderSlotsUI(); showToast('[✓] updated');
+  }
+
+  function deleteSlot(i) {
+    if(!confirm('Delete?')) return;
+    const s = getSlots(); s.splice(i,1); setData('slots',s); renderSlotsUI(); showToast('[!] deleted');
+  }
+
+  // ================================================================
+  // CHANNELS
+  // ================================================================
+  function getChannels() {
+    let c = getData('channels', null);
+    if(!c||!Array.isArray(c)||c.length===0) {
+      c = [{name:"Telegram",icon:"✈",url:"https://t.me/+5UY6dEFReMkwMTll",enabled:true,required:true},{name:"YouTube",icon:"▶",url:"https://youtube.com/@axpglitch5?si=i8Bu05fj2W88Ghlv",enabled:true,required:true},{name:"WhatsApp",icon:"💬",url:"https://whatsapp.com/channel/...",enabled:false,required:false},{name:"Instagram",icon:"📷",url:"https://instagram.com/...",enabled:false,required:false}];
+      setData('channels',c);
+    }
+    return c;
+  }
+
+  function renderChannelsUI() {
+    const c = getChannels();
+    let h = '';
+    c.forEach((ch,i) => {
+      h += `<div class="channel-item"><div class="info"><h4>${ch.icon} ${ch.name}</h4><p>${ch.url}</p></div><div style="display:flex;align-items:center;gap:8px;"><label class="toggle-switch"><input type="checkbox" ${ch.enabled?'checked':''} onchange="toggleCh(${i},this.checked)"><span class="slider"></span></label><label style="font-size:0.5rem;color:var(--text-dim);"><input type="checkbox" ${ch.required?'checked':''} onchange="toggleReq(${i},this.checked)"> req</label><button class="action-btn" onclick="editCh(${i})" style="padding:4px 8px;font-size:0.45rem;">EDIT</button></div></div>`;
+    });
+    document.getElementById('channelList').innerHTML = h;
+  }
+
+  function toggleCh(i,v) { const c=getChannels(); c[i].enabled=v; setData('channels',c); }
+  function toggleReq(i,v) { const c=getChannels(); c[i].required=v; setData('channels',c); }
+  function editCh(i) {
+    const c=getChannels(); const ch=c[i];
+    const n=prompt('name:',ch.name); if(!n)return;
+    const u=prompt('url:',ch.url); if(!u)return;
+    c[i]={...ch,name:n,url:u}; setData('channels',c); renderChannelsUI(); showToast('[✓] updated');
+  }
+
+  // ================================================================
+  // ADS
+  // ================================================================
+  function getAd() { return getData('adSettings',{master:true,steps:{welcome:true,channel:true,loading:true,select:true,key:true,download:true},timerDuration:5,boxText:"Verifying your request..."}); }
+
+  function renderAdsUI() {
+    const a = getAd();
+    document.getElementById('adMasterToggle').checked = a.master;
+    document.getElementById('adTimerDuration').value = a.timerDuration;
+    document.getElementById('adBoxText').value = a.boxText;
+    const steps = ['welcome','channel','loading','select','key','download'];
+    const labels = ['Welcome','Channel','Loading','Select','Key','Download'];
+    let h = '';
+    steps.forEach((s,i) => { h += `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(0,255,65,0.02);font-size:0.55rem;"><span style="color:var(--text-dim);">${labels[i]}</span><label class="toggle-switch"><input type="checkbox" ${a.steps[s]?'checked':''} onchange="toggleAdStep('${s}',this.checked)"><span class="slider"></span></label></div>`; });
+    document.getElementById('adStepToggles').innerHTML = h;
+  }
+
+  function toggleAdStep(s,v) { const a=getAd(); a.steps[s]=v; setData('adSettings',a); }
+  function saveAdSettings() { const a=getAd(); a.master=document.getElementById('adMasterToggle').checked; a.timerDuration=parseInt(document.getElementById('adTimerDuration').value)||5; a.boxText=document.getElementById('adBoxText').value; setData('adSettings',a); showToast('[✓] ad saved'); }
+
+  // ================================================================
+  // TIMERS
+  // ================================================================
+  function getTimers() { return getData('timerSettings',{loadingDuration:5,skipEnabled:true,adTimerDuration:5}); }
+  function renderTimersUI() { const t=getTimers(); document.getElementById('loadingTimerDuration').value=t.loadingDuration; document.getElementById('skipBtnToggle').checked=t.skipEnabled; document.getElementById('adTimerDuration2').value=t.adTimerDuration; }
+  function saveTimerSettings() { const t={loadingDuration:parseInt(document.getElementById('loadingTimerDuration').value)||5,skipEnabled:document.getElementById('skipBtnToggle').checked,adTimerDuration:parseInt(document.getElementById('adTimerDuration2').value)||5}; setData('timerSettings',t); showToast('[✓] timers saved'); }
+
+  // ================================================================
+  // PAGES
+  // ================================================================
+  function getPages() { return getData('pageTexts',{page1:{heading:"AXP BLAZE",sub:"// FREE FIRE EXPLOIT //",button:"[>] ENTER"},page2:{heading:"// JOIN CHANNELS TO VERIFY //",button:"[>] CONTINUE"},page3:{heading:"// DECRYPTING //",status:"decrypting..."},page4:{heading:"// SELECT A HACK FILE //",info:"select a file above"},page5:{heading:"// ENTER KEY FOR:",status:"Enter secret key",button:"[>] UNLOCK"},page6:{heading:"DOWNLOAD",button:"[ ↓ ] DOWNLOAD"},page7:{heading:"THANKS",sub:"// FOR COMING //",button:"↺ reboot"}}); }
+
+  function renderPagesUI() {
+    const t = getPages();
+    let h = '';
+    for(let key in t) {
+      h += `<div class="panel-box"><h3>${key.toUpperCase()}</h3>`;
+      for(let f in t[key]) { h += `<div class="form-group"><label>${f}</label><input type="text" value="${t[key][f]}" data-page="${key}" data-field="${f}" onchange="updatePageText(this)"></div>`; }
+      h += `</div>`;
+    }
+    document.getElementById('pageEditor').innerHTML = h;
+  }
+
+  function updatePageText(el) { const t=getPages(); t[el.dataset.page][el.dataset.field]=el.value; setData('pageTexts',t); showToast('[✓] page text updated'); }
+
+  // ================================================================
+  // VISITORS
+  // ================================================================
+  function renderVisitorLog() {
+    const log = JSON.parse(localStorage.getItem('blaze_visitor_log')||'[]');
+    const s = (document.getElementById('visitorSearch').value||'').toLowerCase();
+    const f = document.getElementById('visitorFilter').value;
+    const now = Date.now();
+    let fl = log.filter(v => {
+      if(s && !v.ip.toLowerCase().includes(s)) return false;
+      if(f==='today') { const d=new Date(v.time),td=new Date(); if(d.getDate()!==td.getDate()||d.getMonth()!==td.getMonth()||d.getFullYear()!==td.getFullYear()) return false; }
+      if(f==='hour' && (now-v.time)>3600000) return false;
+      if(f==='live' && (now-v.time)>300000) return false;
+      return true;
+    }).reverse();
+    let h = '';
+    fl.forEach((v,i) => { const d=new Date(v.time); h += `<tr><td>${i+1}</td><td style="color:var(--hacker-green);">${v.ip}</td><td>${d.toLocaleString()}</td><td>${v.referrer}</td></tr>`; });
+    document.getElementById('visitorLogTable').innerHTML = h || '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">no visitors</td></tr>';
+  }
+
+  function exportVisitorCSV() {
+    const log = JSON.parse(localStorage.getItem('blaze_visitor_log')||'[]');
+    let csv = '#,Visitor ID,Time,Referrer\n';
+    log.forEach((v,i) => { const d=new Date(v.time); csv+=`${i+1},"${v.ip}","${d.toLocaleString()}","${v.referrer}"\n`; });
+    const b = new Blob([csv],{type:'text/csv'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='blaze_visitors_'+Date.now()+'.csv'; a.click();
+    showToast('[✓] csv exported');
+  }
+
+  // ================================================================
+  // SETTINGS
+  // ================================================================
+  function renderSettingsUI() {
+    document.getElementById('currentAdminKeyDisplay').value = ADMIN_KEY;
+  }
+
+  function changeAdminKey() { showToast('[!] change key by editing ADMIN_KEY at top of script'); }
+
+  function backupData() {
+    const d = {};
+    ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_slot_downloads'].forEach(k => { const v=localStorage.getItem(k); if(v) d[k]=v; });
+    document.getElementById('restoreTextarea').value = JSON.stringify(d,null,2);
+    navigator.clipboard.writeText(JSON.stringify(d)).then(()=>showToast('[✓] backup copied'));
+  }
+
+  function restoreData() {
+    const j = document.getElementById('restoreTextarea').value.trim();
+    if(!j) { showToast('[!] paste backup first'); return; }
+    try { const d=JSON.parse(j); for(let k in d) localStorage.setItem(k,d[k]); showToast('[✓] restored'); location.reload(); } catch(e) { showToast('[!] invalid json'); }
+  }
+
+  function factoryReset() {
+    ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_tg','blaze_yt','blaze_ad','blaze_key_verified','blaze_selected_slot','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_visitor_id','blaze_slot_downloads'].forEach(k => localStorage.removeItem(k));
+    showToast('[!] factory reset'); location.reload();
+  }
+
+  // ================================================================
+  // TOAST
+  // ================================================================
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    clearTimeout(t._hide);
+    t._hide = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+</script>
+
+</body>
+</html>
