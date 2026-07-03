@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <title>BLAZE ADMIN v2.0 // HACKER EDITION</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Source+Code+Pro:wght@300;400;600;700&family=Chakra+Petch:wght@300;400;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,7 +31,6 @@
       min-height: 100vh;
       position: relative;
     }
-    /* MATRIX RAIN */
     #matrixCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.08; }
     body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,0.015) 2px,rgba(0,255,65,0.015) 4px); pointer-events: none; z-index: 999; }
     body::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 150px rgba(0,0,0,0.6); pointer-events: none; z-index: 999; }
@@ -246,9 +248,13 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- ===== AD SCRIPTS ===== -->
+<script src="https://pl30169351.effectivecpmnetwork.com/7e/2a/cb/7e2acbf277fbb6505900e72bcaca338e.js"></script>
+<script src="https://pl30169352.effectivecpmnetwork.com/81/8f/2a/818f2ab20bf1a8e2bd57fe29c66e9aa3.js"></script>
+
 <script>
   // ================================================================
-  // MATRIX RAIN
+  // MATRIX RAIN EFFECT
   // ================================================================
   (function() {
     const canvas = document.getElementById('matrixCanvas');
@@ -277,32 +283,22 @@
   })();
 
   // ================================================================
-  // 🔐 SIMPLE SECURITY — GUARANTEED WORKING
+  // 🔐 LOGIN SYSTEM — KEY: 'Amar'
   // ================================================================
-  
-  const ADMIN_KEY = 'Amar';  // ← YE HAI KEY
+  const ADMIN_KEY = 'Amar';
 
-  // Login function
   function handleLogin() {
     const keyInput = document.getElementById('adminKey');
     const key = keyInput.value.trim();
     const error = document.getElementById('loginError');
     
-    console.log('Login attempt - entered:', key, '| expected:', ADMIN_KEY);
-    
     if (key === ADMIN_KEY) {
-      // Set session flag
       localStorage.setItem('blaze_admin_session', 'active_' + Date.now());
       localStorage.setItem('blaze_admin_logged_in', 'true');
-      
-      // Hide login, show dashboard
       document.getElementById('loginPage').style.display = 'none';
       document.getElementById('dashboard').classList.add('active');
-      
-      // Render data
       renderDashboard();
       renderAll();
-      
       showToast('[✓] ACCESS GRANTED');
       keyInput.value = '';
     } else {
@@ -325,19 +321,11 @@
     return localStorage.getItem('blaze_admin_logged_in') === 'true' && localStorage.getItem('blaze_admin_session');
   }
 
-  // ================================================================
-  // EVENT LISTENERS — SETUP
-  // ================================================================
   document.addEventListener('DOMContentLoaded', function() {
-    // Login button click
     document.getElementById('loginBtn').addEventListener('click', handleLogin);
-    
-    // Enter key on input field
     document.getElementById('adminKey').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') handleLogin();
     });
-    
-    // Auto login check
     if (isLoggedIn()) {
       document.getElementById('loginPage').style.display = 'none';
       document.getElementById('dashboard').classList.add('active');
@@ -356,7 +344,7 @@
   function setData(key, val) { localStorage.setItem('blaze_admin_' + key, JSON.stringify(val)); }
 
   // ================================================================
-  // 📊 RENDER FUNCTIONS
+  // 📊 DASHBOARD
   // ================================================================
   function renderDashboard() {
     if (!isLoggedIn()) return;
@@ -400,22 +388,22 @@
   }
 
   // ================================================================
-  // FILES
+  // 📦 FILES — 10 SLOTS
   // ================================================================
   function getSlots() {
     let s = getData('slots', null);
     if (!s || !Array.isArray(s) || s.length === 0) {
       s = [
         { name: "Free Fire Hack v6.0", key: "BZ-AXPV6", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.9", key: "BZ-AXPV59", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v59.zip/file" },
-        { name: "Free Fire Hack v5.8", key: "BZ-AXPV58", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v58.zip/file" },
-        { name: "Free Fire Hack v5.7", key: "BZ-AXPV57", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v57.zip/file" },
-        { name: "Free Fire Hack v5.6", key: "BZ-AXPV56", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v56.zip/file" },
-        { name: "Free Fire Hack v5.5", key: "BZ-AXPV55", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v55.zip/file" },
-        { name: "Free Fire Hack v5.4", key: "BZ-AXPV54", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v54.zip/file" },
-        { name: "Free Fire Hack v5.3", key: "BZ-AXPV53", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v53.zip/file" },
-        { name: "Free Fire Hack v5.2", key: "BZ-AXPV52", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v52.zip/file" },
-        { name: "Free Fire Hack v5.1", key: "BZ-AXPV51", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v51.zip/file" }
+        { name: "Free Fire Hack v5.9", key: "BZ-AXPV59", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.8", key: "BZ-AXPV58", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.7", key: "BZ-AXPV57", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.6", key: "BZ-AXPV56", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.5", key: "BZ-AXPV55", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.4", key: "BZ-AXPV54", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.3", key: "BZ-AXPV53", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.2", key: "BZ-AXPV52", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
+        { name: "Free Fire Hack v5.1", key: "BZ-AXPV51", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" }
       ];
       setData('slots', s);
     }
@@ -454,12 +442,17 @@
   }
 
   // ================================================================
-  // CHANNELS
+  // 📺 CHANNELS
   // ================================================================
   function getChannels() {
     let c = getData('channels', null);
     if(!c||!Array.isArray(c)||c.length===0) {
-      c = [{name:"Telegram",icon:"✈",url:"https://t.me/+5UY6dEFReMkwMTll",enabled:true,required:true},{name:"YouTube",icon:"▶",url:"https://youtube.com/@axpglitch5?si=i8Bu05fj2W88Ghlv",enabled:true,required:true},{name:"WhatsApp",icon:"💬",url:"https://whatsapp.com/channel/...",enabled:false,required:false},{name:"Instagram",icon:"📷",url:"https://instagram.com/...",enabled:false,required:false}];
+      c = [
+        {name:"Telegram",icon:"✈",url:"https://t.me/+5UY6dEFReMkwMTll",enabled:true,required:true},
+        {name:"YouTube",icon:"▶",url:"https://youtube.com/@axpglitch5?si=i8Bu05fj2W88Ghlv",enabled:true,required:true},
+        {name:"WhatsApp",icon:"💬",url:"https://whatsapp.com/channel/...",enabled:false,required:false},
+        {name:"Instagram",icon:"📷",url:"https://instagram.com/...",enabled:false,required:false}
+      ];
       setData('channels',c);
     }
     return c;
@@ -484,17 +477,17 @@
   }
 
   // ================================================================
-  // ADS
+  // 📢 ADS
   // ================================================================
-  function getAd() { return getData('adSettings',{master:true,steps:{welcome:true,channel:true,loading:true,select:true,key:true,download:true},timerDuration:5,boxText:"Verifying your request..."}); }
+  function getAd() { return getData('adSettings',{master:true,steps:{loading:true,select:true,key:true,download:true},timerDuration:5,boxText:"Verifying your request..."}); }
 
   function renderAdsUI() {
     const a = getAd();
     document.getElementById('adMasterToggle').checked = a.master;
     document.getElementById('adTimerDuration').value = a.timerDuration;
     document.getElementById('adBoxText').value = a.boxText;
-    const steps = ['welcome','channel','loading','select','key','download'];
-    const labels = ['Welcome','Channel','Loading','Select','Key','Download'];
+    const steps = ['loading','select','key','download'];
+    const labels = ['Loading','Select Slot','Key Verify','Download'];
     let h = '';
     steps.forEach((s,i) => { h += `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(0,255,65,0.02);font-size:0.55rem;"><span style="color:var(--text-dim);">${labels[i]}</span><label class="toggle-switch"><input type="checkbox" ${a.steps[s]?'checked':''} onchange="toggleAdStep('${s}',this.checked)"><span class="slider"></span></label></div>`; });
     document.getElementById('adStepToggles').innerHTML = h;
@@ -504,14 +497,14 @@
   function saveAdSettings() { const a=getAd(); a.master=document.getElementById('adMasterToggle').checked; a.timerDuration=parseInt(document.getElementById('adTimerDuration').value)||5; a.boxText=document.getElementById('adBoxText').value; setData('adSettings',a); showToast('[✓] ad saved'); }
 
   // ================================================================
-  // TIMERS
+  // ⏱ TIMERS
   // ================================================================
   function getTimers() { return getData('timerSettings',{loadingDuration:5,skipEnabled:true,adTimerDuration:5}); }
   function renderTimersUI() { const t=getTimers(); document.getElementById('loadingTimerDuration').value=t.loadingDuration; document.getElementById('skipBtnToggle').checked=t.skipEnabled; document.getElementById('adTimerDuration2').value=t.adTimerDuration; }
   function saveTimerSettings() { const t={loadingDuration:parseInt(document.getElementById('loadingTimerDuration').value)||5,skipEnabled:document.getElementById('skipBtnToggle').checked,adTimerDuration:parseInt(document.getElementById('adTimerDuration2').value)||5}; setData('timerSettings',t); showToast('[✓] timers saved'); }
 
   // ================================================================
-  // PAGES
+  // 📄 PAGES
   // ================================================================
   function getPages() { return getData('pageTexts',{page1:{heading:"AXP BLAZE",sub:"// FREE FIRE EXPLOIT //",button:"[>] ENTER"},page2:{heading:"// JOIN CHANNELS TO VERIFY //",button:"[>] CONTINUE"},page3:{heading:"// DECRYPTING //",status:"decrypting..."},page4:{heading:"// SELECT A HACK FILE //",info:"select a file above"},page5:{heading:"// ENTER KEY FOR:",status:"Enter secret key",button:"[>] UNLOCK"},page6:{heading:"DOWNLOAD",button:"[ ↓ ] DOWNLOAD"},page7:{heading:"THANKS",sub:"// FOR COMING //",button:"↺ reboot"}}); }
 
@@ -529,7 +522,7 @@
   function updatePageText(el) { const t=getPages(); t[el.dataset.page][el.dataset.field]=el.value; setData('pageTexts',t); showToast('[✓] page text updated'); }
 
   // ================================================================
-  // VISITORS
+  // 👥 VISITORS
   // ================================================================
   function renderVisitorLog() {
     const log = JSON.parse(localStorage.getItem('blaze_visitor_log')||'[]');
@@ -558,17 +551,15 @@
   }
 
   // ================================================================
-  // SETTINGS
+  // ⚙️ SETTINGS
   // ================================================================
-  function renderSettingsUI() {
-    document.getElementById('currentAdminKeyDisplay').value = ADMIN_KEY;
-  }
-
+  function renderSettingsUI() { document.getElementById('currentAdminKeyDisplay').value = ADMIN_KEY; }
   function changeAdminKey() { showToast('[!] change key by editing ADMIN_KEY at top of script'); }
 
   function backupData() {
+    const keys = ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_slot_downloads'];
     const d = {};
-    ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_slot_downloads'].forEach(k => { const v=localStorage.getItem(k); if(v) d[k]=v; });
+    keys.forEach(k => { const v=localStorage.getItem(k); if(v) d[k]=v; });
     document.getElementById('restoreTextarea').value = JSON.stringify(d,null,2);
     navigator.clipboard.writeText(JSON.stringify(d)).then(()=>showToast('[✓] backup copied'));
   }
@@ -580,12 +571,13 @@
   }
 
   function factoryReset() {
-    ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_tg','blaze_yt','blaze_ad','blaze_key_verified','blaze_selected_slot','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_visitor_id','blaze_slot_downloads'].forEach(k => localStorage.removeItem(k));
+    const keys = ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_tg','blaze_yt','blaze_ad','blaze_key_verified','blaze_selected_slot','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_visitor_id','blaze_slot_downloads'];
+    keys.forEach(k => localStorage.removeItem(k));
     showToast('[!] factory reset'); location.reload();
   }
 
   // ================================================================
-  // TOAST
+  // 🍞 TOAST
   // ================================================================
   function showToast(msg) {
     const t = document.getElementById('toast');
