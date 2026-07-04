@@ -2,590 +2,431 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <title>BLAZE ADMIN v2.0 // HACKER EDITION</title>
+  <title>AXP BLAZE - ADMIN PANEL</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <style>
+    /* SAME STYLE JO UPAR THA - YAHAN COPY KARO */
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Source+Code+Pro:wght@300;400;600;700&family=Chakra+Petch:wght@300;400;600;700&display=swap');
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --hacker-green: #00ff41;
-      --hacker-green-dim: #00cc33;
-      --hacker-green-dark: #003b00;
-      --neon-cyan: #0ff;
-      --neon-red: #ff0040;
-      --matrix-dark: #0a0f0a;
-      --matrix-darker: #050805;
-      --terminal-bg: #0c100c;
-      --border-color: rgba(0,255,65,0.08);
-      --text-dim: #3a5a3a;
-    }
-    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow-x: hidden; }
-    body {
-      background: var(--matrix-dark);
-      background-image: radial-gradient(ellipse at 50% 0%, rgba(0,255,65,0.03) 0%, transparent 60%);
-      color: var(--hacker-green);
-      font-family: 'Source Code Pro', 'Chakra Petch', monospace;
-      min-height: 100vh;
-      position: relative;
-    }
-    #matrixCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.08; }
-    body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,0.015) 2px,rgba(0,255,65,0.015) 4px); pointer-events: none; z-index: 999; }
-    body::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 150px rgba(0,0,0,0.6); pointer-events: none; z-index: 999; }
-    .container { position: relative; z-index: 1; }
-    .admin-header { background: var(--terminal-bg); border-bottom: 1px solid var(--border-color); padding: 6px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 0.6rem; position: relative; z-index: 10; }
-    .admin-header .brand { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 0.8rem; letter-spacing: 3px; color: var(--hacker-green); text-shadow: 0 0 20px rgba(0,255,65,0.15); }
-    .admin-header .brand .blink-dot { display: inline-block; width: 8px; height: 8px; background: var(--hacker-green); border-radius: 50%; margin-right: 6px; box-shadow: 0 0 10px var(--hacker-green); animation: dotPulse 1.5s ease-in-out infinite; }
-    @keyframes dotPulse { 0%,100%{opacity:1;box-shadow:0 0 10px var(--hacker-green)} 50%{opacity:0.3;box-shadow:0 0 2px var(--hacker-green)} }
-    .admin-header .status { color: var(--text-dim); font-size: 0.5rem; letter-spacing: 2px; }
-    .admin-header .status .online { color: var(--hacker-green); animation: blink 1.5s infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-    .login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; position: relative; z-index: 10; }
-    .login-box { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 4px; padding: 40px 30px; max-width: 420px; width: 100%; text-align: center; position: relative; }
-    .login-box::before { content: ''; position: absolute; top: -1px; left: 30%; right: 30%; height: 1px; background: linear-gradient(90deg,transparent,var(--hacker-green),transparent); opacity: 0.3; }
-    .login-box .lock-icon { font-size: 2.5rem; margin-bottom: 8px; display: block; }
-    .login-box h1 { font-family: 'Orbitron', monospace; color: var(--hacker-green); font-size: 1.3rem; letter-spacing: 4px; text-shadow: 0 0 30px rgba(0,255,65,0.2); }
-    .login-box .sub { color: var(--text-dim); font-size: 0.55rem; margin-bottom: 24px; letter-spacing: 3px; }
-    .login-box input { width: 100%; padding: 14px 18px; background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,65,0.12); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 1rem; text-align: center; outline: none; letter-spacing: 6px; margin-bottom: 16px; }
-    .login-box input:focus { border-color: var(--hacker-green); box-shadow: 0 0 20px rgba(0,255,65,0.05); }
-    .login-box input::placeholder { color: #1a3a1a; letter-spacing: 2px; font-size: 0.7rem; }
-    .login-box .login-btn { width: 100%; padding: 14px; border: 1px solid var(--hacker-green); border-radius: 2px; background: transparent; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.75rem; cursor: pointer; transition: all 0.3s; letter-spacing: 3px; }
-    .login-box .login-btn:hover { background: rgba(0,255,65,0.03); box-shadow: 0 0 30px rgba(0,255,65,0.05); }
-    .login-box .error { color: var(--neon-red); font-size: 0.6rem; margin-top: 8px; min-height: 20px; font-weight: bold; }
-    .dashboard { display: none; padding: 16px; max-width: 1300px; margin: 0 auto; position: relative; z-index: 10; }
-    .dashboard.active { display: block; }
-    .dash-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding: 12px 16px; background: rgba(12,16,12,0.9); border: 1px solid var(--border-color); border-radius: 2px; }
-    .dash-header h2 { font-family: 'Orbitron', monospace; color: var(--hacker-green); font-size: 0.85rem; letter-spacing: 3px; }
-    .dash-header .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
-    .dash-header .nav-links button { padding: 6px 12px; border: 1px solid rgba(0,255,65,0.06); border-radius: 2px; background: transparent; color: var(--text-dim); font-family: 'Source Code Pro', monospace; font-size: 0.5rem; cursor: pointer; transition: all 0.3s; }
-    .dash-header .nav-links button:hover { border-color: rgba(0,255,65,0.2); color: var(--hacker-green); }
-    .dash-header .nav-links button.active { border-color: var(--hacker-green); color: var(--hacker-green); background: rgba(0,255,65,0.02); }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
-    @keyframes fadeIn { 0%{opacity:0;transform:translateY(8px)} 100%{opacity:1;transform:translateY(0)} }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px; margin-bottom: 20px; }
-    .stat-card { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 2px; padding: 18px 14px; text-align: center; }
-    .stat-card .num { font-family: 'Orbitron', monospace; font-size: 1.8rem; color: var(--hacker-green); text-shadow: 0 0 20px rgba(0,255,65,0.2); }
-    .stat-card .label { font-size: 0.5rem; color: var(--text-dim); margin-top: 6px; letter-spacing: 2px; text-transform: uppercase; }
-    .panel-box { background: rgba(12,16,12,0.95); border: 1px solid var(--border-color); border-radius: 2px; padding: 20px; margin-bottom: 16px; }
-    .panel-box h3 { color: var(--hacker-green); font-size: 0.65rem; margin-bottom: 14px; letter-spacing: 2px; font-weight: 400; opacity: 0.8; }
-    .data-table { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 2px; overflow: hidden; margin-top: 10px; }
-    .data-table table { width: 100%; border-collapse: collapse; }
-    .data-table th, .data-table td { padding: 8px 12px; text-align: left; font-size: 0.55rem; border-bottom: 1px solid rgba(0,255,65,0.02); }
-    .data-table th { color: var(--hacker-green); font-weight: 400; background: rgba(0,255,65,0.02); opacity: 0.6; }
-    .data-table td { color: var(--text-dim); }
-    .data-table tr:hover td { color: var(--hacker-green); }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.55rem; color: var(--text-dim); margin-bottom: 4px; letter-spacing: 1px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.65rem; outline: none; }
-    .form-group input:focus { border-color: var(--hacker-green); }
-    .form-group textarea { resize: vertical; min-height: 60px; }
-    .action-btn { padding: 8px 16px; border: 1px solid rgba(0,255,65,0.1); border-radius: 2px; background: transparent; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.55rem; cursor: pointer; transition: all 0.3s; margin: 2px; }
-    .action-btn:hover { border-color: var(--hacker-green); background: rgba(0,255,65,0.02); }
-    .action-btn.cyan { border-color: rgba(0,255,255,0.1); color: var(--neon-cyan); }
-    .action-btn.cyan:hover { border-color: var(--neon-cyan); }
-    .action-btn.danger { border-color: rgba(255,0,64,0.1); color: var(--neon-red); }
-    .action-btn.danger:hover { border-color: var(--neon-red); }
-    .slot-item, .channel-item { background: rgba(0,255,65,0.01); border: 1px solid rgba(0,255,65,0.03); border-radius: 2px; padding: 12px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .slot-item .info, .channel-item .info { flex: 1; min-width: 150px; }
-    .slot-item .info h4, .channel-item .info h4 { font-size: 0.6rem; color: var(--hacker-green); font-weight: 400; }
-    .slot-item .info p, .channel-item .info p { font-size: 0.5rem; color: var(--text-dim); }
-    .slot-item .actions, .channel-item .actions { display: flex; gap: 4px; }
-    .toggle-switch { position: relative; display: inline-block; width: 34px; height: 18px; }
-    .toggle-switch input { opacity: 0; width: 0; height: 0; }
-    .toggle-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #0a1a0a; border-radius: 18px; border: 1px solid rgba(0,255,65,0.05); transition: 0.3s; }
-    .toggle-switch .slider::before { content: ''; position: absolute; height: 12px; width: 12px; left: 2px; bottom: 2px; background: var(--text-dim); border-radius: 50%; transition: 0.3s; }
-    .toggle-switch input:checked + .slider { background: rgba(0,255,65,0.05); border-color: rgba(0,255,65,0.15); }
-    .toggle-switch input:checked + .slider::before { background: var(--hacker-green); transform: translateX(16px); box-shadow: 0 0 8px rgba(0,255,65,0.2); }
-    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .search-bar input { flex: 1; padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.6rem; outline: none; min-width: 120px; }
-    .search-bar input:focus { border-color: var(--hacker-green); }
-    .search-bar select { padding: 8px 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,65,0.08); border-radius: 2px; color: var(--hacker-green); font-family: 'Source Code Pro', monospace; font-size: 0.55rem; outline: none; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: rgba(12,16,12,0.98); border: 1px solid var(--hacker-green); border-radius: 2px; padding: 12px 20px; font-size: 0.6rem; color: var(--hacker-green); z-index: 10000; display: none; animation: slideUp 0.3s ease; max-width: 320px; }
-    .toast.show { display: block; }
-    @keyframes slideUp { 0%{opacity:0;transform:translateY(20px)} 100%{opacity:1;transform:translateY(0)} }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--matrix-darker); }
-    ::-webkit-scrollbar-thumb { background: var(--hacker-green-dark); border-radius: 2px; }
-    @media (max-width:600px) { .stats-grid { grid-template-columns: 1fr 1fr; } .dash-header { flex-direction: column; align-items: stretch; } .dash-header .nav-links { justify-content: center; } .login-box { padding: 30px 20px; } }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --neon-red:#ff003c; --neon-cyan:#00ffff; --neon-gold:#ffd700; --dark-bg:#050508; --terminal:#0a0a0f; --border-color:rgba(255,0,60,0.08); }
+    html,body { width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:var(--dark-bg); }
+    body { background-image:radial-gradient(ellipse at 50% 0%, rgba(255,0,60,0.04) 0%, transparent 50%), radial-gradient(ellipse at 80% 100%, rgba(255,215,0,0.02) 0%, transparent 50%); color:#fff; font-family:'Source Code Pro','Chakra Petch',monospace; display:flex; justify-content:center; align-items:center; }
+    body::before { content:''; position:fixed; top:0; left:0; width:100%; height:100%; background:repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events:none; z-index:9999; }
+    .container { width:100%; height:100vh; height:100dvh; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+    .term-header { background:var(--terminal); border-bottom:1px solid var(--border-color); padding:5px 14px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; font-size:0.6rem; color:#555; }
+    .term-header .dots { display:flex; gap:5px; }
+    .term-header .dots span { width:9px; height:9px; border-radius:50%; display:block; }
+    .term-header .dots .red { background:#ff5f56; }
+    .term-header .dots .yellow { background:#ffbd2e; }
+    .term-header .dots .green { background:#27c93f; }
+    .term-header .title { color:#666; letter-spacing:1px; }
+    .term-header .status { color:var(--neon-red); font-size:0.5rem; animation:blink 1.5s infinite; }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    .main-content { flex:1; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; width:100%; }
+    .page { display:none; width:100%; max-width:500px; flex-direction:column; align-items:center; justify-content:flex-start; animation:fadeIn 0.4s ease; }
+    .page.active { display:flex; }
+    .page.full { max-width:100%; padding:10px; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .term-card { width:100%; background:rgba(10,10,15,0.95); border:1px solid var(--border-color); border-radius:6px; padding:24px 20px; text-align:center; position:relative; box-shadow:0 0 20px rgba(255,0,60,0.01); }
+    .term-card::before { content:'root@axp-blaze:~$'; position:absolute; top:6px; right:12px; color:#333; font-size:0.45rem; }
+    .glitch-text { font-family:'Chakra Petch','Orbitron',monospace; font-size:1.6rem; font-weight:700; color:var(--neon-red); text-shadow:2px 2px 0 rgba(255,0,60,0.1), -2px -2px 0 rgba(255,215,0,0.1); position:relative; display:inline-block; letter-spacing:3px; }
+    .glitch-text::before,.glitch-text::after { content:attr(data-text); position:absolute; top:0; left:0; width:100%; height:100%; }
+    .glitch-text::before { color:var(--neon-gold); z-index:-1; animation:glitch1 3s infinite; }
+    .glitch-text::after { color:var(--neon-cyan); z-index:-1; animation:glitch2 3s infinite; }
+    @keyframes glitch1 { 0%,100% { transform:translate(0); } 20% { transform:translate(-2px,1px); } 40% { transform:translate(2px,-1px); } 60% { transform:translate(-1px,2px); } 80% { transform:translate(1px,-2px); } }
+    @keyframes glitch2 { 0%,100% { transform:translate(0); } 20% { transform:translate(2px,-1px); } 40% { transform:translate(-2px,1px); } 60% { transform:translate(1px,-2px); } 80% { transform:translate(-1px,2px); } }
+    .glitch-sub { font-size:0.55rem; color:#555; letter-spacing:3px; margin-top:4px; }
+    .hack-divider { width:100%; height:1px; background:linear-gradient(90deg, transparent, var(--neon-red), transparent); margin:14px 0; opacity:0.2; }
+    .typing-line { display:flex; align-items:center; gap:6px; font-family:'Source Code Pro',monospace; font-size:0.65rem; color:var(--neon-cyan); margin:4px 0; justify-content:center; }
+    .typing-line .prompt { color:var(--neon-cyan); }
+    .typing-line .cursor { width:5px; height:12px; background:var(--neon-cyan); display:inline-block; animation:cursorBlink 1s step-end infinite; }
+    @keyframes cursorBlink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+    .input-group { margin:10px 0; text-align:left; width:100%; }
+    .input-group label { font-size:0.6rem; color:#666; display:block; margin-bottom:4px; letter-spacing:1px; }
+    .hidden-input,.input-group input,.input-group textarea,.input-group select { width:100%; padding:10px 12px; background:rgba(0,0,0,0.4); border:1px solid var(--border-color); border-radius:4px; color:var(--neon-cyan); font-family:'Source Code Pro',monospace; font-size:0.65rem; outline:none; transition:border-color 0.3s; }
+    .hidden-input:focus,.input-group input:focus,.input-group textarea:focus,.input-group select:focus { border-color:var(--neon-red); box-shadow:0 0 10px rgba(255,0,60,0.05); }
+    .input-group select option { background:#111; color:var(--neon-cyan); }
+    .btn { display:inline-block; padding:10px 24px; background:transparent; border:1px solid var(--border-color); border-radius:4px; color:var(--neon-red); font-family:'Source Code Pro',monospace; font-size:0.65rem; cursor:pointer; transition:all 0.3s; letter-spacing:2px; margin:4px; text-transform:uppercase; width:100%; max-width:280px; }
+    .btn:hover { background:rgba(255,0,60,0.03); border-color:rgba(255,0,60,0.2); box-shadow:0 0 15px rgba(255,0,60,0.05); }
+    .btn:disabled { opacity:0.2; cursor:not-allowed; }
+    .btn-outline { max-width:140px; padding:8px 14px; font-size:0.6rem; color:#555; border-color:#333; }
+    .btn-outline:hover { border-color:var(--neon-cyan); color:var(--neon-cyan); }
+    .btn-sm { max-width:100px; padding:4px 10px; font-size:0.5rem; }
+    .status-msg { font-size:0.6rem; color:var(--neon-cyan); margin:4px 0; min-height:16px; font-family:'Source Code Pro',monospace; }
+    .dashboard-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; width:100%; }
+    .stat-card { background:rgba(255,0,60,0.01); border:1px solid rgba(255,0,60,0.05); border-radius:4px; padding:14px 10px; text-align:center; }
+    .stat-card .stat-number { font-family:'Orbitron',monospace; font-size:1.5rem; color:var(--neon-red); }
+    .stat-card .stat-label { font-size:0.5rem; color:#555; margin-top:2px; text-transform:uppercase; letter-spacing:1px; }
+    .stat-card .stat-icon { font-size:1.2rem; margin-bottom:4px; }
+    .recent-section { width:100%; margin:8px 0; text-align:left; }
+    .recent-section .recent-title { font-size:0.55rem; color:#555; letter-spacing:1px; margin-bottom:6px; }
+    .user-entry { background:rgba(255,0,60,0.01); border:1px solid rgba(255,0,60,0.04); border-radius:3px; padding:6px 10px; margin-bottom:3px; font-size:0.5rem; display:flex; justify-content:space-between; color:#666; }
+    .user-entry .user-ip { color:var(--neon-cyan); }
+    .user-entry .user-time { color:#444; }
+    .nav-tabs { display:flex; gap:4px; margin-bottom:10px; width:100%; flex-wrap:wrap; justify-content:center; }
+    .nav-tab { padding:8px 10px; border:1px solid var(--border-color); border-radius:4px; font-size:0.5rem; cursor:pointer; transition:all 0.3s; color:#555; font-family:'Source Code Pro',monospace; background:transparent; flex:1; min-width:55px; text-align:center; letter-spacing:1px; }
+    .nav-tab:hover { border-color:var(--neon-red); color:var(--neon-red); }
+    .nav-tab.active { border-color:var(--neon-red); color:var(--neon-red); background:rgba(255,0,60,0.03); }
+    .settings-list { width:100%; margin:8px 0; max-height:350px; overflow-y:auto; }
+    .setting-item { background:rgba(255,0,60,0.01); border:1px solid rgba(255,0,60,0.04); border-radius:4px; padding:10px 14px; margin-bottom:6px; text-align:left; }
+    .setting-item .set-label { font-size:0.5rem; color:#666; margin-bottom:4px; letter-spacing:1px; font-family:'Source Code Pro',monospace; }
+    .setting-item input,.setting-item textarea { width:100%; padding:6px 10px; background:rgba(0,0,0,0.5); border:1px solid var(--border-color); border-radius:3px; color:var(--neon-cyan); font-size:0.6rem; font-family:'Source Code Pro',monospace; }
+    .setting-item textarea { min-height:40px; resize:vertical; }
+    .setting-item .btn { max-width:100px; padding:4px 10px; font-size:0.5rem; margin-top:4px; }
+    .data-table { width:100%; margin:8px 0; max-height:250px; overflow-y:auto; }
+    .data-table .tb-row { display:flex; justify-content:space-between; padding:4px 8px; border-bottom:1px solid rgba(255,0,60,0.03); font-size:0.5rem; }
+    .data-table .tb-row.header { color:var(--neon-red); border-bottom:1px solid rgba(255,0,60,0.1); font-weight:600; }
+    .data-table .tb-row .tb-col { flex:1; text-align:center; padding:0 2px; }
+    .data-table .tb-row .tb-col.ip { color:var(--neon-cyan); }
+    ::-webkit-scrollbar { width:0; }
+    .admin-tab-content { display:none; width:100%; }
+    .admin-tab-content.active { display:block; }
+    .slot-grid-admin { display:grid; grid-template-columns:1fr; gap:5px; max-height:300px; overflow-y:auto; padding-right:4px; }
+    .slot-item-admin { background:rgba(255,0,60,0.01); border:1px solid rgba(255,0,60,0.04); border-radius:4px; padding:8px; text-align:left; }
+    .slot-item-admin .s-label { font-size:0.5rem; color:#666; margin-bottom:2px; font-family:'Source Code Pro',monospace; }
+    .slot-item-admin input { width:100%; padding:4px 6px; background:rgba(0,0,0,0.5); border:1px solid var(--border-color); border-radius:3px; color:var(--neon-cyan); font-size:0.5rem; font-family:'Source Code Pro',monospace; margin-top:1px; }
+    .slot-item-admin .input-row { display:flex; gap:4px; }
+    .slot-item-admin .input-row input { flex:1; }
+    .back-btn-row { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+    @media (max-width:480px) { .term-card { padding:18px 14px; } .glitch-text { font-size:1.3rem; } .btn { padding:10px 16px; font-size:0.6rem; } .nav-tab { font-size:0.45rem; padding:6px 8px; } }
   </style>
 </head>
 <body>
-
-<canvas id="matrixCanvas"></canvas>
-
-<div class="container">
-  <div class="admin-header">
-    <div class="brand"><span class="blink-dot"></span> BLAZE::ADMIN</div>
-    <div class="status">// <span class="online">● ONLINE</span> //</div>
+<div class="container" id="app">
+  <div class="term-header">
+    <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+    <div class="title">root@axp-blaze:~</div>
+    <div class="status">● SECURE</div>
   </div>
-
-  <!-- LOGIN PAGE -->
-  <div class="login-page" id="loginPage">
-    <div class="login-box">
-      <span class="lock-icon">🔐</span>
-      <h1>BLAZE ADMIN</h1>
-      <div class="sub">// CONTROL PANEL v2.0 // HACKER EDITION //</div>
-      <input type="password" id="adminKey" placeholder="ENTER ROOT KEY" maxlength="50" autocomplete="off" />
-      <button class="login-btn" id="loginBtn">[ → ] AUTHENTICATE</button>
-      <div class="error" id="loginError"></div>
-    </div>
-  </div>
-
-  <!-- DASHBOARD -->
-  <div class="dashboard" id="dashboard">
-    <div class="dash-header">
-      <h2># BLAZE::ADMIN v2.0</h2>
-      <div class="nav-links">
-        <button class="active" onclick="switchTab('dash',this)">📊 DASH</button>
-        <button onclick="switchTab('files',this)">📦 FILES</button>
-        <button onclick="switchTab('channels',this)">📺 CHANNELS</button>
-        <button onclick="switchTab('ads',this)">📢 ADS</button>
-        <button onclick="switchTab('timers',this)">⏱ TIMERS</button>
-        <button onclick="switchTab('pages',this)">📄 PAGES</button>
-        <button onclick="switchTab('visitors',this)">👥 VISITORS</button>
-        <button onclick="switchTab('settings',this)">⚙️ SETTINGS</button>
-        <button onclick="handleLogout()" style="border-color:rgba(255,0,64,0.15);color:var(--neon-red);">LOGOUT</button>
+  <div class="main-content">
+    <!-- PAGE 1: SECRET KEY -->
+    <div class="page active" id="page1">
+      <div class="term-card">
+        <div class="glitch-text" data-text="AXP BLAZE">AXP BLAZE</div>
+        <div class="glitch-sub">// ADMIN PANEL v2.0 //</div>
+        <div class="hack-divider"></div>
+        <div class="typing-line"><span class="prompt">root@axp-blaze:~$</span><span>auth — secret_key_required</span><span class="cursor"></span></div>
+        <div class="hack-divider" style="margin:10px 0;"></div>
+        <div class="input-group"><label>// SECRET ADMIN KEY //</label><input type="password" id="secretKey" placeholder="Enter key..." class="hidden-input" oninput="checkSecretKey()" /></div>
+        <div class="status-msg" id="keyStatus">⏳ Enter key (hint: BLAZE)</div>
+        <button class="btn" id="keyBtn" disabled onclick="verifySecretKey()">[>] UNLOCK</button>
+        <div style="margin-top:10px;font-size:0.5rem;color:#333;">// Authorized access only //</div>
       </div>
     </div>
-
-    <!-- TAB: DASH -->
-    <div class="tab-content active" id="tabDash">
-      <div class="stats-grid">
-        <div class="stat-card"><div class="num" id="statTotalVisitors">0</div><div class="label">// TOTAL VISITORS</div></div>
-        <div class="stat-card"><div class="num" id="statLiveNow">0</div><div class="label">// LIVE NOW</div></div>
-        <div class="stat-card"><div class="num" id="statDownloads">0</div><div class="label">// DOWNLOADS</div></div>
-        <div class="stat-card"><div class="num" id="statAdsCompleted">0</div><div class="label">// ADS COMPLETED</div></div>
-        <div class="stat-card"><div class="num" id="statTodayVisitors">0</div><div class="label">// TODAY</div></div>
-        <div class="stat-card"><div class="num" id="statKeysVerified">0</div><div class="label">// KEYS VERIFIED</div></div>
-      </div>
-      <div class="panel-box"><h3>SLOT-WISE DOWNLOADS</h3><div id="slotDownloadStats"></div></div>
-      <div class="panel-box"><h3>RECENT VISITORS (LAST 20)</h3><div class="data-table"><table><thead><tr><th>#</th><th>VISITOR ID</th><th>TIME</th><th>REFERRER</th></tr></thead><tbody id="recentVisitorsTable"></tbody></table></div></div>
-    </div>
-
-    <!-- TAB: FILES -->
-    <div class="tab-content" id="tabFiles">
-      <div class="panel-box">
-        <h3>ADD NEW SLOT</h3>
-        <div class="form-group"><label>slot_name</label><input type="text" id="newSlotName" placeholder="e.g. Free Fire Hack v6.0" /></div>
-        <div class="form-group"><label>secret_key</label><input type="text" id="newSlotKey" placeholder="e.g. BZ-AXPV6" /></div>
-        <div class="form-group"><label>download_link</label><input type="text" id="newSlotLink" placeholder="https://..." /></div>
-        <button class="action-btn cyan" onclick="addSlot()">[ + ] ADD SLOT</button>
-      </div>
-      <div class="panel-box"><h3>ALL FILE SLOTS</h3><div id="slotList"></div></div>
-    </div>
-
-    <!-- TAB: CHANNELS -->
-    <div class="tab-content" id="tabChannels"><div class="panel-box"><h3>CHANNEL CONFIG</h3><div id="channelList"></div></div></div>
-
-    <!-- TAB: ADS -->
-    <div class="tab-content" id="tabAds">
-      <div class="panel-box">
-        <h3>AD CONTROL</h3>
-        <div class="form-group" style="display:flex;align-items:center;gap:12px;"><label style="margin:0;">master_toggle:</label><label class="toggle-switch"><input type="checkbox" id="adMasterToggle" onchange="saveAdSettings()" /><span class="slider"></span></label></div>
-        <div id="adStepToggles"></div>
-        <div class="form-group"><label>ad_timer_duration</label><input type="number" id="adTimerDuration" value="5" min="3" max="30" onchange="saveAdSettings()" /></div>
-        <div class="form-group"><label>ad_box_text</label><input type="text" id="adBoxText" value="Verifying your request..." onchange="saveAdSettings()" /></div>
+    <!-- PAGE 2: LOGIN -->
+    <div class="page" id="page2">
+      <div class="term-card">
+        <div class="typing-line" style="font-size:0.8rem;"><span class="prompt">root@axp-blaze:~$</span><span>key_accepted — login_required</span></div>
+        <div class="hack-divider" style="margin:10px 0;"></div>
+        <div class="input-group"><label>// USERNAME //</label><input type="text" id="username" placeholder="Username" oninput="checkLoginForm()" /></div>
+        <div class="input-group"><label>// PASSWORD //</label><input type="password" id="password" placeholder="Password" class="hidden-input" oninput="checkLoginForm()" /></div>
+        <div class="status-msg" id="loginStatus">⏳ Enter credentials</div>
+        <button class="btn" id="loginBtn" disabled onclick="verifyLogin()">[>] LOGIN</button>
+        <button class="btn btn-outline" onclick="nextPage(1); clearKeyField();">← back</button>
       </div>
     </div>
-
-    <!-- TAB: TIMERS -->
-    <div class="tab-content" id="tabTimers">
-      <div class="panel-box">
-        <h3>TIMER CONFIG</h3>
-        <div class="form-group"><label>loading_timer_duration (sec)</label><input type="number" id="loadingTimerDuration" value="5" min="1" max="30" onchange="saveTimerSettings()" /></div>
-        <div class="form-group" style="display:flex;align-items:center;gap:12px;"><label style="margin:0;">skip_button:</label><label class="toggle-switch"><input type="checkbox" id="skipBtnToggle" onchange="saveTimerSettings()" /><span class="slider"></span></label></div>
-        <div class="form-group"><label>ad_timer_duration (sec)</label><input type="number" id="adTimerDuration2" value="5" min="3" max="30" onchange="saveTimerSettings()" /></div>
-      </div>
-    </div>
-
-    <!-- TAB: PAGES -->
-    <div class="tab-content" id="tabPages"><div class="panel-box"><h3>PAGE TEXT EDITOR</h3><div id="pageEditor"></div></div></div>
-
-    <!-- TAB: VISITORS -->
-    <div class="tab-content" id="tabVisitors">
-      <div class="panel-box">
-        <h3>VISITOR LOG</h3>
-        <div class="search-bar">
-          <input type="text" id="visitorSearch" placeholder="search by id..." oninput="renderVisitorLog()" />
-          <select id="visitorFilter" onchange="renderVisitorLog()">
-            <option value="all">ALL</option>
-            <option value="today">TODAY</option>
-            <option value="hour">LAST HOUR</option>
-            <option value="live">LIVE (5 min)</option>
-          </select>
-          <button class="action-btn cyan" onclick="exportVisitorCSV()">EXPORT CSV</button>
-          <button class="action-btn danger" onclick="if(confirm('Clear visitor data?')){localStorage.removeItem('blaze_visitor_log');localStorage.removeItem('blaze_total_visitors');renderDashboard();renderVisitorLog();showToast('[!] visitor data cleared')}">CLEAR</button>
+    <!-- PAGE 3: ADMIN DASHBOARD (5 TABS + BACK BUTTON) -->
+    <div class="page full" id="page3" style="max-width:95%;">
+      <div class="term-card" style="max-width:800px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--neon-red);">⚡ AXP BLAZE ADMIN</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:0.5rem;color:#555;"><span class="led green" style="display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--neon-cyan);box-shadow:0 0 5px rgba(0,255,255,0.5);margin-right:3px;"></span> ONLINE</span>
+            <button class="btn btn-outline" style="max-width:50px;padding:4px 8px;font-size:0.45rem;" onclick="logout()">EXIT</button>
+          </div>
         </div>
-        <div class="data-table"><table><thead><tr><th>#</th><th>VISITOR ID</th><th>TIME</th><th>REFERRER</th></tr></thead><tbody id="visitorLogTable"></tbody></table></div>
-      </div>
-    </div>
+        <div class="hack-divider" style="margin:6px 0;"></div>
+        
+        <!-- NAV TABS -->
+        <div class="nav-tabs" id="adminTabs">
+          <div class="nav-tab active" data-tab="tabDashboard" onclick="switchAdminTab('tabDashboard', this)">📊 DASHBOARD</div>
+          <div class="nav-tab" data-tab="tabFiles" onclick="switchAdminTab('tabFiles', this)">📁 FILES & KEYS</div>
+          <div class="nav-tab" data-tab="tabLogin" onclick="switchAdminTab('tabLogin', this)">🔐 LOGIN SETTINGS</div>
+          <div class="nav-tab" data-tab="tabLinks" onclick="switchAdminTab('tabLinks', this)">🔗 CHANNEL LINKS</div>
+          <div class="nav-tab" data-tab="tabUsers" onclick="switchAdminTab('tabUsers', this)">👥 USERS DATA</div>
+        </div>
 
-    <!-- TAB: SETTINGS -->
-    <div class="tab-content" id="tabSettings">
-      <div class="panel-box">
-        <h3>ADMIN KEY</h3>
-        <div class="form-group"><label>current_key</label><input type="text" id="currentAdminKeyDisplay" readonly style="color:var(--text-dim);" /></div>
-        <div class="form-group"><label>new_key</label><input type="text" id="newAdminKey" placeholder="enter new root key" /></div>
-        <button class="action-btn warning" onclick="changeAdminKey()">[ ~ ] CHANGE KEY</button>
-      </div>
-      <div class="panel-box">
-        <h3>BACKUP / RESTORE</h3>
-        <button class="action-btn cyan" onclick="backupData()">BACKUP (COPY JSON)</button>
-        <button class="action-btn warning" onclick="restoreData()">RESTORE</button>
-        <div style="margin-top:8px;"><textarea id="restoreTextarea" style="width:100%;min-height:80px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,65,0.08);border-radius:2px;color:var(--hacker-green);font-family:'Source Code Pro',monospace;font-size:0.55rem;padding:8px;outline:none;" placeholder="paste backup json here..."></textarea></div>
-      </div>
-      <div class="panel-box">
-        <h3>⚠ DANGER ZONE</h3>
-        <button class="action-btn danger" onclick="if(confirm('FACTORY RESET will delete ALL data. Continue?')){if(confirm('Final confirmation - this cannot be undone!')){factoryReset()}}">[ ! ] FACTORY RESET</button>
-        <button class="action-btn danger" onclick="if(confirm('Clear ALL localStorage data?')){localStorage.clear();location.reload()}">[ ! ] CLEAR ALL DATA</button>
+        <!-- TAB 1: DASHBOARD -->
+        <div class="admin-tab-content active" id="tabDashboard">
+          <div class="dashboard-grid">
+            <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-number" id="totalUsers">0</div><div class="stat-label">Total Visitors</div></div>
+            <div class="stat-card"><div class="stat-icon">🌐</div><div class="stat-number" id="liveUsers">0</div><div class="stat-label">Live Now (5m)</div></div>
+            <div class="stat-card"><div class="stat-icon">📥</div><div class="stat-number" id="totalDownloads">0</div><div class="stat-label">Downloads</div></div>
+            <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-number" id="adCompleted">0</div><div class="stat-label">Ad Complete</div></div>
+          </div>
+          <div class="recent-section">
+            <div class="recent-title">📋 RECENT VISITORS</div>
+            <div id="recentUsersList" style="max-height:100px;overflow-y:auto;"><div style="font-size:0.5rem;color:#444;padding:8px;text-align:center;">⏳ Waiting...</div></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: FILES & KEYS (10 SLOTS) -->
+        <div class="admin-tab-content" id="tabFiles">
+          <div style="font-size:0.55rem;color:#555;margin-bottom:6px;font-family:'Source Code Pro',monospace;">// EDIT 10 FILE SLOTS (NAME + KEY + URL) //</div>
+          <div class="slot-grid-admin" id="slotGridAdmin"></div>
+          <div class="back-btn-row">
+            <button class="btn btn-outline btn-sm" onclick="saveAllSlots()" style="max-width:120px;">💾 SAVE ALL</button>
+          </div>
+          <div class="status-msg" id="slotStatus" style="margin-top:4px;">⏳ Edit slots above & save</div>
+        </div>
+
+        <!-- TAB 3: LOGIN SETTINGS -->
+        <div class="admin-tab-content" id="tabLogin">
+          <div class="settings-list">
+            <div class="setting-item"><div class="set-label">🔑 SECRET KEY (Fixed)</div><input type="text" value="BLAZE" disabled style="opacity:0.5;" /><div style="font-size:0.4rem;color:#444;margin-top:2px;">Per manent: BLAZE</div></div>
+            <div class="setting-item"><div class="set-label">👤 ADMIN USERNAME</div><input type="text" id="setUsername" placeholder="New username" /><button class="btn btn-sm" onclick="saveSetting('username')">SAVE</button></div>
+            <div class="setting-item"><div class="set-label">🔒 ADMIN PASSWORD</div><input type="password" id="setPassword" placeholder="New password" /><button class="btn btn-sm" onclick="saveSetting('password')">SAVE</button></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CHANNEL LINKS -->
+        <div class="admin-tab-content" id="tabLinks">
+          <div class="settings-list">
+            <div class="setting-item"><div class="set-label">✈️ TELEGRAM LINK</div><input type="text" id="setTgLink" placeholder="https://t.me/..." /><button class="btn btn-sm" onclick="saveSetting('tgLink')">SAVE</button></div>
+            <div class="setting-item"><div class="set-label">▶️ YOUTUBE LINK</div><input type="text" id="setYtLink" placeholder="https://youtube.com/..." /><button class="btn btn-sm" onclick="saveSetting('ytLink')">SAVE</button></div>
+            <div class="setting-item"><div class="set-label">💬 WHATSAPP LINK</div><input type="text" id="setWaLink" placeholder="https://whatsapp.com/channel/..." /><button class="btn btn-sm" onclick="saveSetting('waLink')">SAVE</button></div>
+            <div class="setting-item"><div class="set-label">📸 INSTAGRAM LINK</div><input type="text" id="setIgLink" placeholder="https://instagram.com/..." /><button class="btn btn-sm" onclick="saveSetting('igLink')">SAVE</button></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: USERS DATA -->
+        <div class="admin-tab-content" id="tabUsers">
+          <div class="dashboard-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="stat-card"><div class="stat-number" id="uTotalVisitors">0</div><div class="stat-label">Visitors</div></div>
+            <div class="stat-card"><div class="stat-number" id="uLiveUsers">0</div><div class="stat-label">Live Now</div></div>
+            <div class="stat-card"><div class="stat-number" id="uDownloads">0</div><div class="stat-label">Downloads</div></div>
+            <div class="stat-card"><div class="stat-number" id="uAdComplete">0</div><div class="stat-label">Ad Done</div></div>
+          </div>
+          <div class="data-table" id="usersDataTable">
+            <div class="tb-row header"><div class="tb-col">IP/ID</div><div class="tb-col">DATE</div><div class="tb-col">TIME</div><div class="tb-col">SLOTS</div></div>
+            <div style="font-size:0.5rem;color:#444;padding:10px;text-align:center;">No data yet.</div>
+          </div>
+          <div class="back-btn-row">
+            <button class="btn btn-outline btn-sm" onclick="refreshUsersData()" style="max-width:120px;">⟳ REFRESH</button>
+          </div>
+        </div>
+
+        <div class="status-msg" id="adminStatus" style="margin-top:4px;">⏳ System ready</div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
-<!-- ===== AD SCRIPTS ===== -->
-<script src="https://pl30169351.effectivecpmnetwork.com/7e/2a/cb/7e2acbf277fbb6505900e72bcaca338e.js"></script>
-<script src="https://pl30169352.effectivecpmnetwork.com/81/8f/2a/818f2ab20bf1a8e2bd57fe29c66e9aa3.js"></script>
-
 <script>
   // ================================================================
-  // MATRIX RAIN EFFECT
+  // 🔐 FIXED: SECRET KEY = BLAZE
   // ================================================================
-  (function() {
-    const canvas = document.getElementById('matrixCanvas');
-    const ctx = canvas.getContext('2d');
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    resize();
-    window.addEventListener('resize', resize);
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]|&^%$#@!';
-    const cols = Math.floor(canvas.width / 12);
-    const drops = Array(cols).fill(1);
-    function draw() {
-      ctx.fillStyle = 'rgba(10,15,10,0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = '12px monospace';
-      for (let i = 0; i < drops.length; i++) {
-        const char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = Math.random() > 0.95 ? '#0ff' : '#00ff41';
-        ctx.globalAlpha = 0.3 + Math.random() * 0.3;
-        ctx.fillText(char, i * 12, drops[i] * 12);
-        ctx.globalAlpha = 1;
-        if (drops[i] * 12 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
+  const ADMIN_KEY = "BLAZE";
+  let ADMIN_USER = localStorage.getItem('blaze_admin_user') || "axpblaze";
+  let ADMIN_PASS = localStorage.getItem('blaze_admin_pass') || "Blaze@2024";
+
+  // ===== PAGE NAVIGATION =====
+  function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    if (n === 3) {
+      setTimeout(() => { loadRealData(); refreshUsersData(); renderSlotAdmin(); }, 300);
     }
-    setInterval(draw, 50);
-  })();
+  }
 
-  // ================================================================
-  // 🔐 LOGIN SYSTEM — KEY: 'Amar'
-  // ================================================================
-  const ADMIN_KEY = 'Amar';
-
-  function handleLogin() {
-    const keyInput = document.getElementById('adminKey');
-    const key = keyInput.value.trim();
-    const error = document.getElementById('loginError');
-    
+  // ===== SECRET KEY = BLAZE =====
+  function checkSecretKey() {
+    document.getElementById('keyBtn').disabled = document.getElementById('secretKey').value.length < 1;
+  }
+  function verifySecretKey() {
+    const key = document.getElementById('secretKey').value;
+    const status = document.getElementById('keyStatus');
     if (key === ADMIN_KEY) {
-      localStorage.setItem('blaze_admin_session', 'active_' + Date.now());
-      localStorage.setItem('blaze_admin_logged_in', 'true');
-      document.getElementById('loginPage').style.display = 'none';
-      document.getElementById('dashboard').classList.add('active');
-      renderDashboard();
-      renderAll();
-      showToast('[✓] ACCESS GRANTED');
-      keyInput.value = '';
+      status.innerText = '[✓] Key accepted! Loading login...';
+      status.style.color = '#0f0';
+      setTimeout(() => { nextPage(2); document.getElementById('secretKey').value = ''; }, 800);
     } else {
-      error.innerText = '[!] INVALID KEY // ACCESS DENIED';
-      keyInput.value = '';
-      setTimeout(() => { error.innerText = ''; }, 3000);
+      status.innerText = '[✗] Invalid key! (Hint: BLAZE)';
+      status.style.color = 'var(--neon-red)';
+      document.getElementById('secretKey').value = '';
+      document.getElementById('keyBtn').disabled = true;
+    }
+  }
+  function clearKeyField() {
+    document.getElementById('keyStatus').innerText = '⏳ Enter key (hint: BLAZE)';
+    document.getElementById('keyStatus').style.color = 'var(--neon-cyan)';
+  }
+
+  // ===== LOGIN =====
+  function checkLoginForm() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    document.getElementById('loginBtn').disabled = !(u.length >= 2 && p.length >= 2);
+  }
+  function verifyLogin() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    const st = document.getElementById('loginStatus');
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
+      st.innerText = '[✓] Access granted! Loading dashboard...';
+      st.style.color = '#0f0';
+      localStorage.setItem('blaze_logged_in', 'true');
+      setTimeout(() => nextPage(3), 800);
+    } else {
+      st.innerText = '[✗] Invalid credentials!';
+      st.style.color = 'var(--neon-red)';
+      document.getElementById('password').value = '';
     }
   }
 
-  function handleLogout() {
-    localStorage.removeItem('blaze_admin_session');
-    localStorage.removeItem('blaze_admin_logged_in');
-    document.getElementById('dashboard').classList.remove('active');
-    document.getElementById('loginPage').style.display = 'flex';
-    document.getElementById('adminKey').value = '';
-    showToast('[!] session terminated');
+  // ===== TAB SWITCH =====
+  function switchAdminTab(tabId, btn) {
+    document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    if (tabId === 'tabDashboard') loadRealData();
+    if (tabId === 'tabUsers') refreshUsersData();
+    if (tabId === 'tabFiles') renderSlotAdmin();
   }
 
-  function isLoggedIn() {
-    return localStorage.getItem('blaze_admin_logged_in') === 'true' && localStorage.getItem('blaze_admin_session');
+  // ===== 10 FILE SLOTS ADMIN (Name + Key + URL) =====
+  function renderSlotAdmin() {
+    const grid = document.getElementById('slotGridAdmin');
+    grid.innerHTML = '';
+    for (let i = 1; i <= 10; i++) {
+      const savedName = localStorage.getItem('blaze_slot_name_' + i) || 'File ' + i;
+      const savedKey = localStorage.getItem('blaze_slot_key_' + i) || 'KEY' + i;
+      const savedUrl = localStorage.getItem('blaze_slot_url_' + i) || 'https://www.mediafire.com/';
+      const div = document.createElement('div');
+      div.className = 'slot-item-admin';
+      div.innerHTML = `
+        <div class="s-label">📁 SLOT ${i}</div>
+        <div class="input-row">
+          <input type="text" id="adminSlotName${i}" placeholder="Name" value="${savedName}" />
+          <input type="text" id="adminSlotKey${i}" placeholder="Key" value="${savedKey}" />
+        </div>
+        <input type="text" id="adminSlotUrl${i}" placeholder="MediaFire URL" value="${savedUrl}" style="margin-top:2px;" />
+      `;
+      grid.appendChild(div);
+    }
   }
 
-  document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('loginBtn').addEventListener('click', handleLogin);
-    document.getElementById('adminKey').addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') handleLogin();
-    });
-    if (isLoggedIn()) {
-      document.getElementById('loginPage').style.display = 'none';
-      document.getElementById('dashboard').classList.add('active');
-      renderDashboard();
-      renderAll();
+  function saveAllSlots() {
+    for (let i = 1; i <= 10; i++) {
+      const name = document.getElementById('adminSlotName' + i).value.trim() || ('File ' + i);
+      const key = document.getElementById('adminSlotKey' + i).value.trim() || ('KEY' + i);
+      const url = document.getElementById('adminSlotUrl' + i).value.trim() || 'https://www.mediafire.com/';
+      localStorage.setItem('blaze_slot_name_' + i, name);
+      localStorage.setItem('blaze_slot_key_' + i, key);
+      localStorage.setItem('blaze_slot_url_' + i, url);
+    }
+    const st = document.getElementById('slotStatus');
+    st.innerText = '[✓] All 10 slots saved!';
+    st.style.color = '#0f0';
+    setTimeout(() => { st.innerText = '⏳ Edit slots above & save'; st.style.color = 'var(--neon-cyan)'; }, 2000);
+  }
+
+  // ===== LOAD DASHBOARD DATA =====
+  function loadRealData() {
+    const v = localStorage.getItem('blaze_total_visitors');
+    document.getElementById('totalUsers').innerText = v || '0';
+    document.getElementById('uTotalVisitors').innerText = v || '0';
+    let live = 0;
+    try {
+      const log = JSON.parse(localStorage.getItem('blaze_visitor_log') || '[]');
+      const five = Date.now() - 300000;
+      live = log.filter(x => x.time > five).length;
+    } catch(e) {}
+    document.getElementById('liveUsers').innerText = live;
+    document.getElementById('uLiveUsers').innerText = live;
+    const dl = localStorage.getItem('blaze_total_downloads') || '0';
+    const ad = localStorage.getItem('blaze_ad_completed_count') || '0';
+    document.getElementById('totalDownloads').innerText = dl;
+    document.getElementById('uDownloads').innerText = dl;
+    document.getElementById('adCompleted').innerText = ad;
+    document.getElementById('uAdComplete').innerText = ad;
+    try {
+      const log = JSON.parse(localStorage.getItem('blaze_visitor_log') || '[]');
+      const recent = log.slice(-10).reverse();
+      const c = document.getElementById('recentUsersList');
+      if (!recent.length) { c.innerHTML = '<div style="font-size:0.5rem;color:#444;padding:8px;text-align:center;">No visitors yet.</div>'; return; }
+      c.innerHTML = recent.map(v => `<div class="user-entry"><span class="user-ip">${v.ip}</span><span class="user-time">${new Date(v.time).toLocaleTimeString()} | ${new Date(v.time).toLocaleDateString()}</span></div>`).join('');
+    } catch(e) {}
+  }
+
+  function refreshUsersData() {
+    loadRealData();
+    try {
+      const log = JSON.parse(localStorage.getItem('blaze_visitor_log') || '[]');
+      const table = document.getElementById('usersDataTable');
+      if (!log.length) {
+        table.innerHTML = `<div class="tb-row header"><div class="tb-col">IP/ID</div><div class="tb-col">DATE</div><div class="tb-col">TIME</div><div class="tb-col">SLOTS</div></div><div style="font-size:0.5rem;color:#444;padding:10px;text-align:center;">No data.</div>`;
+        return;
+      }
+      const rows = log.slice().reverse().map(v => {
+        let unlocked = 0;
+        for (let i = 1; i <= 10; i++) { if (localStorage.getItem('blaze_slot_' + i) === 'true') unlocked++; }
+        return `<div class="tb-row"><div class="tb-col ip">${v.ip}</div><div class="tb-col">${new Date(v.time).toLocaleDateString()}</div><div class="tb-col">${new Date(v.time).toLocaleTimeString()}</div><div class="tb-col" style="color:${unlocked >= 10 ? 'var(--neon-cyan)' : '#555'}">${unlocked}/10</div></div>`;
+      }).join('');
+      table.innerHTML = `<div class="tb-row header"><div class="tb-col">IP/ID</div><div class="tb-col">DATE</div><div class="tb-col">TIME</div><div class="tb-col">SLOTS</div></div>${rows}`;
+    } catch(e) {}
+  }
+
+  // ===== SAVE SETTINGS =====
+  function saveSetting(type) {
+    const st = document.getElementById('adminStatus');
+    let val;
+    switch(type) {
+      case 'username':
+        val = document.getElementById('setUsername').value;
+        if (val.length < 2) { st.innerText = '[✗] Min 2 chars!'; return; }
+        ADMIN_USER = val; localStorage.setItem('blaze_admin_user', val);
+        document.getElementById('setUsername').value = '';
+        st.innerText = '[✓] Username updated!';
+        break;
+      case 'password':
+        val = document.getElementById('setPassword').value;
+        if (val.length < 3) { st.innerText = '[✗] Min 3 chars!'; return; }
+        ADMIN_PASS = val; localStorage.setItem('blaze_admin_pass', val);
+        document.getElementById('setPassword').value = '';
+        st.innerText = '[✓] Password updated!';
+        break;
+      case 'tgLink': val = document.getElementById('setTgLink').value; localStorage.setItem('blaze_tg_link', val); st.innerText = '[✓] Telegram link saved!'; break;
+      case 'ytLink': val = document.getElementById('setYtLink').value; localStorage.setItem('blaze_yt_link', val); st.innerText = '[✓] YouTube link saved!'; break;
+      case 'waLink': val = document.getElementById('setWaLink').value; localStorage.setItem('blaze_wa_link', val); st.innerText = '[✓] WhatsApp link saved!'; break;
+      case 'igLink': val = document.getElementById('setIgLink').value; localStorage.setItem('blaze_ig_link', val); st.innerText = '[✓] Instagram link saved!'; break;
+    }
+    st.style.color = '#0f0';
+    setTimeout(() => { st.innerText = '⏳ System ready'; st.style.color = 'var(--neon-cyan)'; }, 2000);
+  }
+
+  function loadSavedSettings() {
+    const map = { setTgLink: 'blaze_tg_link', setYtLink: 'blaze_yt_link', setWaLink: 'blaze_wa_link', setIgLink: 'blaze_ig_link' };
+    Object.entries(map).forEach(([el, key]) => { const v = localStorage.getItem(key); if (v) document.getElementById(el).value = v; });
+  }
+
+  function logout() {
+    localStorage.removeItem('blaze_logged_in');
+    ['username','password','secretKey'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('keyStatus').innerText = '⏳ Enter key (hint: BLAZE)';
+    document.getElementById('keyStatus').style.color = 'var(--neon-cyan)';
+    document.getElementById('loginStatus').innerText = '⏳ Enter credentials';
+    document.getElementById('loginStatus').style.color = 'var(--neon-cyan)';
+    document.getElementById('keyBtn').disabled = true;
+    document.getElementById('loginBtn').disabled = true;
+    nextPage(1);
+  }
+
+  // Auto refresh dashboard every 3 sec
+  setInterval(() => {
+    if (document.getElementById('page3').classList.contains('active')) {
+      if (document.getElementById('tabDashboard').classList.contains('active')) loadRealData();
+    }
+  }, 3000);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadSavedSettings();
+    if (localStorage.getItem('blaze_logged_in') === 'true') {
+      nextPage(3);
+      setTimeout(() => { loadRealData(); refreshUsersData(); renderSlotAdmin(); }, 300);
     }
   });
-
-  // ================================================================
-  // 📦 STORAGE HELPERS
-  // ================================================================
-  function getData(key, def) {
-    try { const d = localStorage.getItem('blaze_admin_' + key); return d ? JSON.parse(d) : def; }
-    catch(e) { return def; }
-  }
-  function setData(key, val) { localStorage.setItem('blaze_admin_' + key, JSON.stringify(val)); }
-
-  // ================================================================
-  // 📊 DASHBOARD
-  // ================================================================
-  function renderDashboard() {
-    if (!isLoggedIn()) return;
-    const visitLog = JSON.parse(localStorage.getItem('blaze_visitor_log') || '[]');
-    document.getElementById('statTotalVisitors').innerText = visitLog.length;
-    const now = Date.now();
-    document.getElementById('statLiveNow').innerText = visitLog.filter(v => (now - v.time) < 300000).length;
-    document.getElementById('statDownloads').innerText = parseInt(localStorage.getItem('blaze_total_downloads') || '0');
-    document.getElementById('statAdsCompleted').innerText = parseInt(localStorage.getItem('blaze_ad_completed_count') || '0');
-    const todayVisitors = visitLog.filter(v => { const d = new Date(v.time); const td = new Date(); return d.getDate()===td.getDate() && d.getMonth()===td.getMonth() && d.getFullYear()===td.getFullYear(); }).length;
-    document.getElementById('statTodayVisitors').innerText = todayVisitors;
-    document.getElementById('statKeysVerified').innerText = localStorage.getItem('blaze_key_verified') === 'true' ? 1 : 0;
-    
-    const slotDl = JSON.parse(localStorage.getItem('blaze_slot_downloads') || '{}');
-    const slots = getSlots();
-    let html = '';
-    slots.forEach(s => { const c = slotDl[s.name]||0; html += `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:0.55rem;border-bottom:1px solid rgba(0,255,65,0.02);"><span style="color:var(--text-dim);">${s.name}</span><span style="color:var(--hacker-green);">${c}</span></div>`; });
-    document.getElementById('slotDownloadStats').innerHTML = html || '<div style="color:var(--text-dim);font-size:0.55rem;">no data</div>';
-    
-    const recent = visitLog.slice(-20).reverse();
-    let rh = '';
-    recent.forEach((v,i) => { const d = new Date(v.time); rh += `<tr><td>${i+1}</td><td style="color:var(--hacker-green);">${v.ip}</td><td>${d.toLocaleString()}</td><td>${v.referrer}</td></tr>`; });
-    document.getElementById('recentVisitorsTable').innerHTML = rh || '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">no visitors</td></tr>';
-  }
-
-  function renderAll() { renderSlotsUI(); renderChannelsUI(); renderAdsUI(); renderTimersUI(); renderPagesUI(); renderVisitorLog(); renderSettingsUI(); }
-
-  function switchTab(tab, btn) {
-    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-    if (tab === 'dash') renderDashboard();
-    if (tab === 'files') renderSlotsUI();
-    if (tab === 'channels') renderChannelsUI();
-    if (tab === 'ads') renderAdsUI();
-    if (tab === 'timers') renderTimersUI();
-    if (tab === 'pages') renderPagesUI();
-    if (tab === 'visitors') renderVisitorLog();
-    if (tab === 'settings') renderSettingsUI();
-  }
-
-  // ================================================================
-  // 📦 FILES — 10 SLOTS
-  // ================================================================
-  function getSlots() {
-    let s = getData('slots', null);
-    if (!s || !Array.isArray(s) || s.length === 0) {
-      s = [
-        { name: "Free Fire Hack v6.0", key: "BZ-AXPV6", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.9", key: "BZ-AXPV59", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.8", key: "BZ-AXPV58", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.7", key: "BZ-AXPV57", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.6", key: "BZ-AXPV56", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.5", key: "BZ-AXPV55", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.4", key: "BZ-AXPV54", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.3", key: "BZ-AXPV53", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.2", key: "BZ-AXPV52", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" },
-        { name: "Free Fire Hack v5.1", key: "BZ-AXPV51", link: "https://www.mediafire.com/file/j5bms233d4i0x9n/v6.zip/file" }
-      ];
-      setData('slots', s);
-    }
-    return s;
-  }
-
-  function renderSlotsUI() {
-    const slots = getSlots();
-    let h = '';
-    slots.forEach((s,i) => { h += `<div class="slot-item"><div class="info"><h4>${s.name}</h4><p>key: ${s.key} | link: ${s.link.substring(0,30)}...</p></div><div class="actions"><button class="action-btn" onclick="editSlot(${i})">EDIT</button><button class="action-btn danger" onclick="deleteSlot(${i})">DEL</button></div></div>`; });
-    document.getElementById('slotList').innerHTML = h || '<div style="color:var(--text-dim);font-size:0.55rem;">no slots</div>';
-  }
-
-  function addSlot() {
-    const n = document.getElementById('newSlotName').value.trim();
-    const k = document.getElementById('newSlotKey').value.trim();
-    const l = document.getElementById('newSlotLink').value.trim();
-    if (!n||!k||!l) { showToast('[!] fill all fields'); return; }
-    const s = getSlots(); s.push({name:n,key:k,link:l});
-    setData('slots',s); renderSlotsUI();
-    document.getElementById('newSlotName').value=''; document.getElementById('newSlotKey').value=''; document.getElementById('newSlotLink').value='';
-    showToast('[+] slot added');
-  }
-
-  function editSlot(i) {
-    const s = getSlots();
-    const n = prompt('name:', s[i].name); if(!n) return;
-    const k = prompt('key:', s[i].key); if(!k) return;
-    const l = prompt('link:', s[i].link); if(!l) return;
-    s[i] = {name:n,key:k,link:l}; setData('slots',s); renderSlotsUI(); showToast('[✓] updated');
-  }
-
-  function deleteSlot(i) {
-    if(!confirm('Delete?')) return;
-    const s = getSlots(); s.splice(i,1); setData('slots',s); renderSlotsUI(); showToast('[!] deleted');
-  }
-
-  // ================================================================
-  // 📺 CHANNELS
-  // ================================================================
-  function getChannels() {
-    let c = getData('channels', null);
-    if(!c||!Array.isArray(c)||c.length===0) {
-      c = [
-        {name:"Telegram",icon:"✈",url:"https://t.me/+5UY6dEFReMkwMTll",enabled:true,required:true},
-        {name:"YouTube",icon:"▶",url:"https://youtube.com/@axpglitch5?si=i8Bu05fj2W88Ghlv",enabled:true,required:true},
-        {name:"WhatsApp",icon:"💬",url:"https://whatsapp.com/channel/...",enabled:false,required:false},
-        {name:"Instagram",icon:"📷",url:"https://instagram.com/...",enabled:false,required:false}
-      ];
-      setData('channels',c);
-    }
-    return c;
-  }
-
-  function renderChannelsUI() {
-    const c = getChannels();
-    let h = '';
-    c.forEach((ch,i) => {
-      h += `<div class="channel-item"><div class="info"><h4>${ch.icon} ${ch.name}</h4><p>${ch.url}</p></div><div style="display:flex;align-items:center;gap:8px;"><label class="toggle-switch"><input type="checkbox" ${ch.enabled?'checked':''} onchange="toggleCh(${i},this.checked)"><span class="slider"></span></label><label style="font-size:0.5rem;color:var(--text-dim);"><input type="checkbox" ${ch.required?'checked':''} onchange="toggleReq(${i},this.checked)"> req</label><button class="action-btn" onclick="editCh(${i})" style="padding:4px 8px;font-size:0.45rem;">EDIT</button></div></div>`;
-    });
-    document.getElementById('channelList').innerHTML = h;
-  }
-
-  function toggleCh(i,v) { const c=getChannels(); c[i].enabled=v; setData('channels',c); }
-  function toggleReq(i,v) { const c=getChannels(); c[i].required=v; setData('channels',c); }
-  function editCh(i) {
-    const c=getChannels(); const ch=c[i];
-    const n=prompt('name:',ch.name); if(!n)return;
-    const u=prompt('url:',ch.url); if(!u)return;
-    c[i]={...ch,name:n,url:u}; setData('channels',c); renderChannelsUI(); showToast('[✓] updated');
-  }
-
-  // ================================================================
-  // 📢 ADS
-  // ================================================================
-  function getAd() { return getData('adSettings',{master:true,steps:{loading:true,select:true,key:true,download:true},timerDuration:5,boxText:"Verifying your request..."}); }
-
-  function renderAdsUI() {
-    const a = getAd();
-    document.getElementById('adMasterToggle').checked = a.master;
-    document.getElementById('adTimerDuration').value = a.timerDuration;
-    document.getElementById('adBoxText').value = a.boxText;
-    const steps = ['loading','select','key','download'];
-    const labels = ['Loading','Select Slot','Key Verify','Download'];
-    let h = '';
-    steps.forEach((s,i) => { h += `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(0,255,65,0.02);font-size:0.55rem;"><span style="color:var(--text-dim);">${labels[i]}</span><label class="toggle-switch"><input type="checkbox" ${a.steps[s]?'checked':''} onchange="toggleAdStep('${s}',this.checked)"><span class="slider"></span></label></div>`; });
-    document.getElementById('adStepToggles').innerHTML = h;
-  }
-
-  function toggleAdStep(s,v) { const a=getAd(); a.steps[s]=v; setData('adSettings',a); }
-  function saveAdSettings() { const a=getAd(); a.master=document.getElementById('adMasterToggle').checked; a.timerDuration=parseInt(document.getElementById('adTimerDuration').value)||5; a.boxText=document.getElementById('adBoxText').value; setData('adSettings',a); showToast('[✓] ad saved'); }
-
-  // ================================================================
-  // ⏱ TIMERS
-  // ================================================================
-  function getTimers() { return getData('timerSettings',{loadingDuration:5,skipEnabled:true,adTimerDuration:5}); }
-  function renderTimersUI() { const t=getTimers(); document.getElementById('loadingTimerDuration').value=t.loadingDuration; document.getElementById('skipBtnToggle').checked=t.skipEnabled; document.getElementById('adTimerDuration2').value=t.adTimerDuration; }
-  function saveTimerSettings() { const t={loadingDuration:parseInt(document.getElementById('loadingTimerDuration').value)||5,skipEnabled:document.getElementById('skipBtnToggle').checked,adTimerDuration:parseInt(document.getElementById('adTimerDuration2').value)||5}; setData('timerSettings',t); showToast('[✓] timers saved'); }
-
-  // ================================================================
-  // 📄 PAGES
-  // ================================================================
-  function getPages() { return getData('pageTexts',{page1:{heading:"AXP BLAZE",sub:"// FREE FIRE EXPLOIT //",button:"[>] ENTER"},page2:{heading:"// JOIN CHANNELS TO VERIFY //",button:"[>] CONTINUE"},page3:{heading:"// DECRYPTING //",status:"decrypting..."},page4:{heading:"// SELECT A HACK FILE //",info:"select a file above"},page5:{heading:"// ENTER KEY FOR:",status:"Enter secret key",button:"[>] UNLOCK"},page6:{heading:"DOWNLOAD",button:"[ ↓ ] DOWNLOAD"},page7:{heading:"THANKS",sub:"// FOR COMING //",button:"↺ reboot"}}); }
-
-  function renderPagesUI() {
-    const t = getPages();
-    let h = '';
-    for(let key in t) {
-      h += `<div class="panel-box"><h3>${key.toUpperCase()}</h3>`;
-      for(let f in t[key]) { h += `<div class="form-group"><label>${f}</label><input type="text" value="${t[key][f]}" data-page="${key}" data-field="${f}" onchange="updatePageText(this)"></div>`; }
-      h += `</div>`;
-    }
-    document.getElementById('pageEditor').innerHTML = h;
-  }
-
-  function updatePageText(el) { const t=getPages(); t[el.dataset.page][el.dataset.field]=el.value; setData('pageTexts',t); showToast('[✓] page text updated'); }
-
-  // ================================================================
-  // 👥 VISITORS
-  // ================================================================
-  function renderVisitorLog() {
-    const log = JSON.parse(localStorage.getItem('blaze_visitor_log')||'[]');
-    const s = (document.getElementById('visitorSearch').value||'').toLowerCase();
-    const f = document.getElementById('visitorFilter').value;
-    const now = Date.now();
-    let fl = log.filter(v => {
-      if(s && !v.ip.toLowerCase().includes(s)) return false;
-      if(f==='today') { const d=new Date(v.time),td=new Date(); if(d.getDate()!==td.getDate()||d.getMonth()!==td.getMonth()||d.getFullYear()!==td.getFullYear()) return false; }
-      if(f==='hour' && (now-v.time)>3600000) return false;
-      if(f==='live' && (now-v.time)>300000) return false;
-      return true;
-    }).reverse();
-    let h = '';
-    fl.forEach((v,i) => { const d=new Date(v.time); h += `<tr><td>${i+1}</td><td style="color:var(--hacker-green);">${v.ip}</td><td>${d.toLocaleString()}</td><td>${v.referrer}</td></tr>`; });
-    document.getElementById('visitorLogTable').innerHTML = h || '<tr><td colspan="4" style="text-align:center;color:var(--text-dim);">no visitors</td></tr>';
-  }
-
-  function exportVisitorCSV() {
-    const log = JSON.parse(localStorage.getItem('blaze_visitor_log')||'[]');
-    let csv = '#,Visitor ID,Time,Referrer\n';
-    log.forEach((v,i) => { const d=new Date(v.time); csv+=`${i+1},"${v.ip}","${d.toLocaleString()}","${v.referrer}"\n`; });
-    const b = new Blob([csv],{type:'text/csv'});
-    const a = document.createElement('a'); a.href=URL.createObjectURL(b); a.download='blaze_visitors_'+Date.now()+'.csv'; a.click();
-    showToast('[✓] csv exported');
-  }
-
-  // ================================================================
-  // ⚙️ SETTINGS
-  // ================================================================
-  function renderSettingsUI() { document.getElementById('currentAdminKeyDisplay').value = ADMIN_KEY; }
-  function changeAdminKey() { showToast('[!] change key by editing ADMIN_KEY at top of script'); }
-
-  function backupData() {
-    const keys = ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_slot_downloads'];
-    const d = {};
-    keys.forEach(k => { const v=localStorage.getItem(k); if(v) d[k]=v; });
-    document.getElementById('restoreTextarea').value = JSON.stringify(d,null,2);
-    navigator.clipboard.writeText(JSON.stringify(d)).then(()=>showToast('[✓] backup copied'));
-  }
-
-  function restoreData() {
-    const j = document.getElementById('restoreTextarea').value.trim();
-    if(!j) { showToast('[!] paste backup first'); return; }
-    try { const d=JSON.parse(j); for(let k in d) localStorage.setItem(k,d[k]); showToast('[✓] restored'); location.reload(); } catch(e) { showToast('[!] invalid json'); }
-  }
-
-  function factoryReset() {
-    const keys = ['blaze_admin_slots','blaze_admin_channels','blaze_admin_adSettings','blaze_admin_timerSettings','blaze_admin_pageTexts','blaze_tg','blaze_yt','blaze_ad','blaze_key_verified','blaze_selected_slot','blaze_total_visitors','blaze_visitor_log','blaze_total_downloads','blaze_ad_completed_count','blaze_visitor_id','blaze_slot_downloads'];
-    keys.forEach(k => localStorage.removeItem(k));
-    showToast('[!] factory reset'); location.reload();
-  }
-
-  // ================================================================
-  // 🍞 TOAST
-  // ================================================================
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.innerText = msg;
-    t.classList.add('show');
-    clearTimeout(t._hide);
-    t._hide = setTimeout(() => t.classList.remove('show'), 2500);
-  }
 </script>
-
 </body>
+                                                        </html>
